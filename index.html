@@ -274,17 +274,26 @@ button.labClose{padding:0 12px;white-space:nowrap;border:1px solid #ab946e65}
 #fallLab .labHeading{margin-bottom:12px}
 #fallLab .labHeading h2{font-size:clamp(27px,3.8vw,42px)}
 #physicsCourse{color:#d8ae78;font:12px/1.55 system-ui;letter-spacing:.1em;display:block;margin-bottom:4px}
-.physics-tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-bottom:13px}
-.physics-tabs button{min-width:0;min-height:44px;justify-content:center;white-space:nowrap;padding:0 5px;border:1px solid #bca27757;font:13px/1.2 system-ui;color:#e1d6b8}
-.physics-tabs button[aria-pressed=true]{color:#142822;background:#e7be86;border-color:#e7be86}
-.physics-tabs b{font:22px/1 var(--brush);font-weight:normal}
-.physics-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(255px,305px);grid-template-areas:"view controls" "graph controls" "analysis analysis";gap:12px 19px}
+.physics-tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px 8px;margin-bottom:17px;border-block:1px solid #bca27742;padding:4px 0}
+.physics-tabs button{min-width:0;min-height:46px;justify-content:center;gap:7px;white-space:nowrap;padding:0 2px;border:0;border-bottom:1px solid transparent;font:12px/1.2 system-ui;color:#dfd3b9;background:transparent}
+.physics-tabs button:is(:hover,:focus-visible){color:#fff1cf;background:#debd8621}
+.physics-tabs button[aria-pressed=true]{color:#ffdcab;border-color:#d99470;background:linear-gradient(0deg,#a353352b,transparent)}
+.physics-tabs b{display:grid;place-items:center;width:25px;height:29px;font:23px/1 var(--brush);font-weight:normal;color:#dfc59c}
+.physics-tabs button[aria-pressed=true] b{color:#fff0d6;background:#9c4a34;border-radius:4px 2px 3px 2px}
+.physics-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,285px);grid-template-areas:"view controls" "graph controls" "analysis analysis";gap:15px clamp(15px,2.4vw,36px)}
 .physics-view{grid-area:view}.physics-chart{grid-area:graph}.physics-controls{grid-area:controls}
 .physics-analysis{grid-area:analysis}
-.physics-figure-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px;padding:6px 10px;color:#e9dcc1;background:#172e26;border-bottom:1px solid #a9906a65;font:600 12px/1.4 system-ui}
+.physics-figure-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px;padding:5px 10px;color:#e9dcc1;background:#172e26;border-bottom:1px solid #a9906a65;font:600 12px/1.4 system-ui}
+.physics-view .physics-figure-heading{background:transparent;padding:0 0 5px;border:0}
+#physicsSite{font:clamp(15px,1.8vw,22px)/1.3 var(--kai);letter-spacing:.04em}
+.site-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+#siteMarks{min-height:44px;padding:0 4px;font:inherit;color:#d2c4a8;white-space:nowrap}
+#siteMarks[aria-pressed=true]{color:#a7e4cf}
+#siteMarks::before{content:'';display:inline-block;margin-right:5px;width:7px;height:7px;border:1px solid currentColor;border-radius:50%;vertical-align:1px}
+#siteMarks[aria-pressed=true]::before{background:currentColor}
 .physics-figure-heading select{font:12px system-ui;background:#19382e;border:1px solid #a38b64;color:#ece5d0;min-height:32px}
-#labWater{min-height:40px;padding:0 10px;color:#edcf9f;border:1px solid #a9906a88;font:inherit}
-.physics-spec{margin:0 0 12px;border-block:1px solid #b6a27967;padding:7px 0 9px}
+#labWater{min-height:44px;padding:0 6px;color:#edcf9f;border:0;font:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#c8a57688}
+.physics-spec{margin:5px 0 9px;border-top:1px solid #b6a27958;padding:9px 0 0}
 .physics-controls h3{margin:0 0 3px;color:#efe2c8;font:600 13px/1.4 system-ui}
 .physics-spec code{display:block;color:#a7e4d7;font:13px/1.55 system-ui;overflow-wrap:anywhere}
 #physicsAssumption{margin:3px 0 0!important;color:#c9c8b3!important;font:12px/1.45 system-ui!important}
@@ -299,16 +308,21 @@ button.labClose{padding:0 12px;white-space:nowrap;border:1px solid #ab946e65}
 .physics-analysis :is(summary,p,label){font-family:system-ui}
 .physics-analysis summary{cursor:pointer}
 .physics-view,.physics-chart{min-width:0;margin:0;border:1px solid #a9906a65;background:#132e25}
+.physics-view{border:0;background:transparent}
 #fallPlot,#physicsGraph{display:block;position:static;width:100%;height:auto;pointer-events:none;aspect-ratio:820/366}
 #physicsGraph{aspect-ratio:820/300;background:#f4efdf}
 #fallPlot[data-drag]{pointer-events:auto;touch-action:pan-y;cursor:grab}
 #fallPlot[data-drag]:active{cursor:grabbing}
+#fallPlot[data-drag=tap]{cursor:pointer}
+#fallPlot[data-drag=height]{touch-action:none;cursor:ns-resize}
+#fallPlot{border-radius:4px;box-shadow:0 12px 22px #090e0c30}
 .physics-view figcaption,.physics-chart figcaption{padding:7px 10px;color:#e2d7ba;font:12px/1.5 system-ui}
 .physics-chart figcaption{background:#172e26}
 .physics-time{display:flex;align-items:center;gap:8px;border-top:1px solid #a9906a65;padding:0 8px;font:12px/1.4 system-ui}
+.physics-time{margin-top:5px;border-top:0;border-bottom:1px solid #a9906a50}
 .physics-time input{min-width:0}.physics-time output{color:#dfc798;white-space:nowrap}
-#physicsPlay{font:12px/1.4 system-ui;color:#a9dfd0;padding:0 5px;min-height:40px}
-.physics-controls{min-width:0;font:13px/1.55 system-ui}
+#physicsPlay{font:12px/1.4 system-ui;color:#aff0d7;padding:0 5px;min-height:44px;white-space:nowrap}
+.physics-controls{min-width:0;font:13px/1.55 system-ui;border-left:1px solid #b6a2793b;padding-left:clamp(10px,1.5vw,19px)}
 .physics-input{display:block;margin-top:4px;color:#e0d5b9}
 .physics-input span{display:flex;align-items:center;justify-content:space-between;gap:4px}
 .physics-input output{color:#a7ebdf;font:600 14px/1.5 system-ui;font-variant-numeric:tabular-nums}
@@ -318,7 +332,7 @@ button.labClose{padding:0 12px;white-space:nowrap;border:1px solid #ab946e65}
 #prediction{margin-top:5px}
 #predictionResult{color:#e8c389;display:block;margin-top:4px;font-size:12px}
 .physics-metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:11px 0}
-.physics-metrics div{border:1px solid #b2a1785e;padding:6px 8px;min-width:0}
+.physics-metrics div{border-bottom:1px solid #b2a17850;padding:4px 0 7px;min-width:0}
 .physics-metrics dt{font-size:11px;color:#d9ceb3}
 .physics-metrics dd{margin:3px 0 0;font:600 clamp(13px,1.7vw,18px)/1.25 system-ui;color:#b8eadc;font-variant-numeric:tabular-nums}
 .physics-buttons{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
@@ -343,8 +357,8 @@ button.labClose{padding:0 12px;white-space:nowrap;border:1px solid #ab946e65}
 @media(max-width:760px){
  .physics-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"view" "controls" "graph" "analysis"}
  .physics-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
- .physics-tabs button{min-height:42px}
- .physics-controls{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+ .physics-tabs button{min-height:44px}
+ .physics-controls{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding-left:0;border-left:0}
  .physics-spec,.physics-controls h3,.physics-metrics,.physics-buttons,#physicsRecords,#physicsFeedback{grid-column:1/-1}
  #physicsInputs{display:contents}
  #walkExperiment{bottom:20%}
@@ -437,7 +451,7 @@ button.labClose{padding:0 12px;white-space:nowrap;border:1px solid #ab946e65}
  <nav class="physics-tabs" id="physicsTabs" aria-label="八项物理实验"></nav>
  <div class="physics-grid">
   <figure class="physics-view">
-   <div class="physics-figure-heading"><span id="physicsSite"></span><button id="labWater">到三维景位</button></div>
+   <div class="physics-figure-heading"><span id="physicsSite"></span><div class="site-actions"><button id="siteMarks" aria-pressed="true" title="显示或隐藏景中的测量标记">测量标记</button><button id="labWater">到三维景位</button></div></div>
    <canvas id="fallPlot" width="1230" height="549" role="img" aria-label="物理装置与模拟状态"></canvas>
    <div class="physics-time" id="physicsTimeBar"><button id="physicsPlay">暂停</button><input id="physicsTime" type="range" min="0" max="1" step=".001" aria-label="模拟时刻"><output id="physicsClock"></output></div>
    <figcaption id="physicsVisualNote"></figcaption>
@@ -449,11 +463,11 @@ button.labClose{padding:0 12px;white-space:nowrap;border:1px solid #ab946e65}
    <figcaption id="physicsGraphNote" hidden></figcaption>
   </figure>
   <div class="physics-controls">
-   <section class="physics-spec"><h3>计算模型</h3><code id="physicsEquation"></code><p id="physicsAssumption"></p></section>
    <h3>实验参数</h3>
    <div id="physicsInputs"></div>
    <h3>计算结果</h3>
    <dl class="physics-metrics" id="physicsMetrics"></dl>
+   <section class="physics-spec"><h3>计算模型</h3><code id="physicsEquation"></code><p id="physicsAssumption"></p></section>
    <div class="physics-buttons"><button id="physicsPin">固定对照</button><button id="physicsSample">记录模拟读数</button><button id="jumpToGraph">看曲线</button></div>
    <output id="physicsFeedback" role="status"></output><p id="physicsRecords"></p>
   </div>
@@ -580,7 +594,7 @@ const physicsStations=[
  {
   glyph:'山',short:'滑珠',title:'山脊上的三条轨道',course:'理论力学 · 约束运动与变分',
   site:'主峰岩壁 · 双台槽轨',
-  task:'山脊和下方岩台之间架有三条槽轨。从上台释放滑珠，比较到达时间。',
+  task:'点上方岩台，同时释放三颗滑珠，比较它们到达下台的时间。',
   note:'三条轨道并列架设。下台升降改变共同落差。滑珠按无摩擦质点建模。',
   model:'质点从静止出发，忽略摩擦，速度由 v² = 2gy 给出。直线和弯轨逐段积分时间，摆线用解析时间。比较三条轨道的终速与到达时间，再联系最速降线。',
   choices:['同一落差给出相同终点速度','三条轨道的终点速度都不同'],question:'固定同一起点和终点，终点速度会怎样？',answer:0,
@@ -597,7 +611,7 @@ const physicsStations=[
  {
   glyph:'水',short:'射流',title:'瀑口到潭面的轨迹',course:'流体力学 · 伯努利方程与水平抛射',
   site:'瀑谷岩壁 · 潭前取水口',
-  task:'沿崖面升降取水口，观察一股水从哪里落进溪潭。',
+  task:'拖动崖边的取水口上下移动，观察水流落在溪潭的哪个位置。',
   note:'引水箱水位与出水口的高差决定初速度；出水口至潭面的高度决定飞行时间。',
   model:'大开口水箱与外界大气相通，忽略黏性、空气阻力与水面下降速度。出口速度 u = √(2gH)，飞行时间 t = √(2h/g)，落点 x = ut。取 g = 9.81 m/s²。图上 y 为水滴距潭面的高度。',
   choices:['只改落差会改变出水速度','只改落差会改变下落时间'],question:'水头固定，调高出水口后会怎样？',answer:1,
@@ -616,7 +630,7 @@ const physicsStations=[
   glyph:'门',short:'声场',title:'门洞后的声场',course:'振动与波 · 单缝衍射',
   site:'山门石台 · 俯视',
   task:'从门后向门洞发声，把门外的接收器拖到不同方向。',
-  note:'门板宽度随门洞参数变化。弧线亮度表示远场方向分布，弧的半径为示意。',
+  note:'门板宽度随参数变化。移动的弧线为减速示意，亮度表示远场方向分布。',
   model:'用均匀照明的薄屏狭缝近似门洞，取声速 343 m/s。忽略墙体反射，在远场比较 I/I₀ = sinc²(πa sinθ/λ)。角度图给出相对声强，同一距离下才可直接比较。',
   choices:['同样频率下，小门让主瓣更窄','同样频率下，小门让主瓣更宽'],question:'保持频率，缩窄门洞会怎样？',answer:1,
   explain:'门宽和波长之比减小，远场主瓣向两侧展开。',
@@ -651,7 +665,7 @@ const physicsStations=[
  {
   glyph:'舍',short:'冷却',title:'云舍里的一盏茶',course:'热学 · 集总热容与牛顿冷却',
   site:'云舍 · 外廊茶席',
-  task:'给云舍廊下的茶杯加盖或揭盖，观察同一支温度探针怎样读数。',
+  task:'点云舍廊下的茶杯，给它加盖或揭盖，观察温度随时间的变化。',
   note:'加水改变杯内液位。开盖与盖着采用不同的示例热导，动画压缩了冷却时间。',
   model:'把均匀混合的茶水当作单一温度，取水的热容 mc，环境温度恒定。用 T = Tₐ + (T₀ − Tₐ)e^(−t/τ)，τ = mc/K。开盖与盖着使用 0.62 和 0.33 W/K 的示例总热导，实测可反推 τ。',
   choices:['相同散热条件下，水多的那杯降温更慢','相同散热条件下，水多的那杯降温更快'],question:'两杯的总热导相同，增加水量会怎样？',answer:0,
@@ -669,7 +683,7 @@ const physicsStations=[
  {
   glyph:'巢',short:'振动',title:'落枝与振幅衰减',course:'理论力学 · 阻尼与受迫振动',
   site:'观巢台 · 巢旁栖枝',
-  task:'让山雀停在巢边枝梢，改变它的等效质量，观察落枝后的回弹和衰减。',
+  task:'点巢边的山雀，观察枝梢的回弹和衰减。试着改变山雀的等效质量。',
   note:'鸟与脚下枝条一起移动。画面位移做了放大与限幅，毫米读数使用模型值。',
   model:'将枝条第一振型约化为 m x″ + b x′ + kx = F。自由模式从初位移静止释放，受迫模式显示稳态位移。枝条等效质量 60 g 与鸟的质量相加，驱动力幅值 0.12 N。',
   choices:['增加等效质量会降低固有频率','增加等效质量会升高固有频率'],question:'刚度固定，鸟更重时固有频率怎样变？',answer:0,
@@ -705,7 +719,7 @@ const physicsStations=[
   glyph:'院',short:'波速',title:'水钵中的波峰与波包',course:'流体力学、数学物理 · 有限水深的色散',
   site:'粉墙庭院 · 石水钵',
   task:'改变院中水钵的水深，比较水面上一道波峰和一团波纹前进的速度。',
-  note:'金点与青点分别按相速度、群速度移动。钵内展示边界反射返回前的一段波包。',
+  note:'点一下钵面可以重新拨水。金点跟随参考波峰，青点跟随波包中心。',
   model:'均匀水深、小振幅、无背景流。有限水深的毛细重力波满足 ω² = (gk + σk³/ρ)tanh(kd)。取水的 σ = 0.072 N/m、ρ = 998 kg/m³。用窄带波谱叠加画波包，另外标出 ω/k 与 dω/dk 的预测位置。',
   choices:['总以与波包一样的速度移动','波峰与波包可以有不同速度'],question:'观察一段水波，单个波峰和波包同速吗？',answer:1,
   explain:'波峰走过的是相位，波包由相邻波数的成分共同演化。存在色散时两者速度可以不同。',
@@ -770,20 +784,58 @@ function loadLabPlate(index){
  image.src=labPlateUrls[index]
  return image
 }
-function stageSurface(ctx,index){
+function fallingWater(ctx,phase,left,right,top,bottom){
+ ctx.save()
+ ctx.beginPath();ctx.moveTo(left,top);ctx.lineTo(right,top)
+ ctx.lineTo(right-14,bottom);ctx.lineTo(left-19,bottom);ctx.closePath();ctx.clip()
+ for(let i=0;i<24;i++){
+  const u=(i+.5)/24,age=(phase*(.45+.18*Math.sin(i*3.9))+i*.618)%1
+  const y=top+age*(bottom-top),x=lerp(left,right,u)-18*age
+  const length=24+18*Math.sin(i*1.9)**2
+  const light=ctx.createLinearGradient(x,y-length,x,y+length)
+  light.addColorStop(0,'#d9fff100');light.addColorStop(.46,'#d9fff197');light.addColorStop(1,'#d9fff100')
+  paintLine(ctx,[[x+4,y-length],[x,y+length]],light,.7+(i%3)*.65)
+ }
+ ctx.restore()
+}
+function branchDisplacement(m,t){return -32*Math.tanh(m.x(t)/.024)}
+function branchPlate(ctx,image,m,t){
+ const shift=branchDisplacement(m,t),sx=image.naturalWidth/820,sy=image.naturalHeight/366
+ // 按枝梢方向弯曲，山雀所在的中段平移，画面上下边界固定。
+ const offset=x=>{const u=limit((x-168)/352);return shift*u*u*(3-2*u)}
+ ctx.drawImage(image,0,0,168*sx,image.naturalHeight,0,0,168,366)
+ for(let x=168;x<820;x+=8){
+  const w=Math.min(8,820-x),dy=offset(x+w/2)
+  const cuts=[0,155,285,366],mapped=[0,155+dy,285+dy,366]
+  for(let k=0;k<3;k++)ctx.drawImage(image,x*sx,cuts[k]*sy,w*sx,(cuts[k+1]-cuts[k])*sy,x,mapped[k],w,mapped[k+1]-mapped[k])
+ }
+}
+function stageSurface(ctx,index,m,t,phase){
  const image=loadLabPlate(index)
  ctx.fillStyle='#182e27';ctx.fillRect(0,0,820,366)
- if(image.naturalWidth)ctx.drawImage(image,0,0,820,366)
+ if(image.naturalWidth){
+  if(index===5)branchPlate(ctx,image,m,t)
+  else ctx.drawImage(image,0,0,820,366)
+  if(index===6)fallingWater(ctx,phase,432,525,0,352)
+  if(index===0)fallingWater(ctx,t,279,318,280,366)
+ }
+ const shade=ctx.createRadialGradient(408,170,135,408,170,485)
+ shade.addColorStop(0,'#13241d00');shade.addColorStop(1,'#0c191546')
+ ctx.fillStyle=shade;ctx.fillRect(0,0,820,366)
 }
 function ellipse(ctx,x,y,a,b,color){
  ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,a,b,0,0,tau);ctx.fill()
 }
-function siteLabel(ctx,text,x,y,color='#faf1db',size=22){
- ctx.save();ctx.font='600 '+size+'px system-ui';ctx.textBaseline='middle'
- const w=ctx.measureText(text).width+18,h=size+12
+const labCaptionFont=getComputedStyle(document.documentElement).getPropertyValue('--kai').trim()
+function siteLabel(ctx,text,x,y,color='#faf1db',size=23){
+ ctx.save();ctx.font='600 '+size+'px '+labCaptionFont;ctx.textBaseline='middle';ctx.lineJoin='round'
+ const w=ctx.measureText(text).width+12,h=size+9
  x=limit(x,8,812-w);y=limit(y,8,358-h)
- ctx.fillStyle='#132620ed';ctx.beginPath();ctx.roundRect(x,y,w,h,4);ctx.fill()
- ctx.fillStyle=color;ctx.fillText(text,x+9,y+h/2);ctx.restore()
+ ctx.shadowColor='#0b1c16';ctx.shadowBlur=5
+ ctx.strokeStyle='#12251ed9';ctx.lineWidth=4
+ ctx.strokeText(text,x+6,y+h/2)
+ ctx.fillStyle=color;ctx.fillText(text,x+6,y+h/2)
+ ctx.restore()
 }
 function siteDimension(ctx,A,B,color=inkGold){
  paintLine(ctx,[A,B],color,1.8,[4,4])
@@ -791,7 +843,7 @@ function siteDimension(ctx,A,B,color=inkGold){
  const a=(B[1]-A[1])*6/length,b=(A[0]-B[0])*6/length
  for(const [x,y] of [A,B])paintLine(ctx,[[x+a,y+b],[x-a,y-b]],color,2)
 }
-function drawRidge(ctx,m,t){
+function drawRidge(ctx,m,t,baseline,view){
  const colors=[inkGold,rose,waterGreen],start=[292,87]
  const end=m.tracks[0].at(-1)
  const q=43
@@ -799,54 +851,88 @@ function drawRidge(ctx,m,t){
  const land=point(end,1)
  // 三条并列槽轨在横向错开。共同落差以中间轨的投影量取。
  for(const [x,y] of [start,land]){
-  fillShape(ctx,[[x-36,y+2],[x+22,y-20],[x+54,y-4],[x-8,y+18]],'#69523a')
+  paintLine(ctx,[[x-17,y+13],[x-21,y+36]],'#3a3326',9)
+  paintLine(ctx,[[x+38,y+3],[x+30,y+26]],'#3a3326',9)
+  const timber=ctx.createLinearGradient(x-36,y-15,x+46,y+20)
+  timber.addColorStop(0,'#b3935b');timber.addColorStop(1,'#675039')
+  fillShape(ctx,[[x-36,y+2],[x+22,y-20],[x+54,y-4],[x-8,y+18]],timber)
   for(let i=0;i<5;i++)paintLine(ctx,[[x-35+i*12,y+2-i*4],[x-7+i*12,y+17-i*4]],'#b89b6c',2)
   paintLine(ctx,[[x-8,y+18],[x+54,y-4]],'#392f24',7)
  }
  for(let i=2;i>=0;i--){
   const path=m.tracks[i],rail=path.map(p=>point(p,i))
   paintLine(ctx,rail,'#18241e',11)
-  paintLine(ctx,rail,'#654c34',8)
-  paintLine(ctx,rail,colors[i],2.6)
+  paintLine(ctx,rail,'#846a49',8)
+  paintLine(ctx,rail.map(([x,y])=>[x,y-2]),'#c4a676',2)
+  paintLine(ctx,rail,colors[i],1.8)
   const [x,y]=point(trackAt(path,t),i)
-  mark(ctx,x,y-4,9,'#172920')
-  mark(ctx,x,y-5,6.8,colors[i]);mark(ctx,x-2,y-7,2.1,'#faf2d3')
+  ellipse(ctx,x+1,y+1,8,4,'#172920a6')
+  const bead=ctx.createRadialGradient(x-2,y-8,.8,x,y-5,8)
+  bead.addColorStop(0,'#fff5d9');bead.addColorStop(.33,colors[i]);bead.addColorStop(1,'#25342c')
+  mark(ctx,x,y-5,8,bead)
+  const settle=t-m.times[i]
+  if(settle>=0&&settle<.22){
+   ctx.save();ctx.globalAlpha=(1-settle/.22)*.86;ctx.strokeStyle=colors[i];ctx.lineWidth=1.6
+   ctx.beginPath();ctx.ellipse(x,y-4,7+settle*68,6+settle*42,0,0,tau);ctx.stroke()
+   ctx.restore()
+  }
  }
- siteLabel(ctx,'山脊起台',start[0]-140,start[1]-32)
- siteLabel(ctx,'下台 · '+number(m.p.drop,1)+' m 落差',land[0]+29,land[1]+12)
+ if(view.measure){
+  siteLabel(ctx,'山脊起台',start[0]-140,start[1]-32)
+  siteLabel(ctx,'下台 · '+number(m.p.drop,1)+' m 落差',land[0]+29,land[1]+12)
+ }
 }
-function drawJet(ctx,m,t,baseline){
+function drawJet(ctx,m,t,baseline,view){
  const floor=338,x=335,q=28,Y=floor-m.p.drop*q
  // 崖边导槽接入溪水，挡石后留出一段可见的落水面。
+ const water=ctx.createLinearGradient(0,328,0,345)
+ water.addColorStop(0,'#3a887b');water.addColorStop(.6,'#66beac');water.addColorStop(1,'#255e59')
  fillShape(ctx,[[163,328],[351,328],[371,345],[139,345]],'#747b63')
- fillShape(ctx,[[180,330],[342,330],[352,342],[159,342]],'#459988')
+ fillShape(ctx,[[180,330],[342,330],[352,342],[159,342]],water)
  paintLine(ctx,[[159,342],[352,342]],'#bad2b2',1.8)
  paintLine(ctx,[[x+19,50],[x+19,floor]],'#27352b',10)
  paintLine(ctx,[[x+19,50],[x+19,floor]],'#bc9c66',3)
  for(let i=0;i<=10;i++)paintLine(ctx,[[x+18,floor-i*q],[x+26,floor-i*q]],'#c5b88a',2)
  const plot=d=>d.graph[0].points.map(([a,b])=>[x-a*q,floor-b*q])
- if(baseline)paintLine(ctx,plot(baseline),inkGold,2.8,[8,6])
- paintLine(ctx,plot(m),'#2d6f64',12)
- paintLine(ctx,plot(m),'#84dbcbd9',8)
- paintLine(ctx,plot(m),'#d7f6de',2.2)
+ if(view.measure&&baseline)paintLine(ctx,plot(baseline),inkGold,2.8,[8,6])
+ const stream=plot(m),phase=t/m.duration
+ paintLine(ctx,stream,'#285f57b0',11)
+ paintLine(ctx,stream,'#7bd3c7b8',6.5)
+ for(let i=0;i<15;i++){
+  const s=(phase+i/15)%1
+  const bead=u=>{
+   const [distance,height]=m.sample(u*m.duration)
+   return [x-q*distance+Math.sin(i*12.7)*1.6,floor-q*height]
+  }
+  paintLine(ctx,[bead(s),bead(Math.min(1,s+.037))],i%3===0?'#e7ffe3de':'#c3f6e1a8',1.8+i%3*.45)
+ }
  const headY=Y-m.p.head*q
  ctx.fillStyle='#234c43';ctx.fillRect(x+10,Y-28,43,32)
  ctx.fillStyle='#70bfb2';ctx.fillRect(x+14,headY,35,Y-headY+1)
  paintLine(ctx,[[x+12,headY],[x+51,headY]],'#c1ede3',2)
  paintLine(ctx,[[x+12,Y],[x,Y]],'#d4ae73',8)
- siteDimension(ctx,[x+67,Y],[x+67,floor],'#dddcaa')
- siteLabel(ctx,'出水口',x+69,Y-20)
- const [dist,height]=m.sample(t),end=x-q*m.reach
- mark(ctx,x-q*dist,floor-q*height,6,'#ffffe6')
- for(let ring=0;ring<3;ring++){
-  const r=7+ring*8+9*t/m.duration
-  ctx.strokeStyle='#c2fbde9c';ctx.lineWidth=1.5
-  ctx.beginPath();ctx.ellipse(end,floor,r,r*.25,0,0,tau);ctx.stroke()
+ if(view.measure){
+  siteDimension(ctx,[x+67,Y],[x+67,floor],'#dddcaa')
+  siteLabel(ctx,'出水口',x+69,Y-20)
  }
- siteLabel(ctx,'潭面落点 '+number(m.reach)+' m',end-190,floor-72)
- paintLine(ctx,[[end-18,floor-38],[end,floor-6]],waterGreen,1.8)
+ const [dist,height]=m.sample(t),end=x-q*m.reach
+ if(view.measure)mark(ctx,x-q*dist,floor-q*height,4.7,'#ffffe6')
+ for(let ring=0;ring<4;ring++){
+  const age=(phase+ring/4)%1,r=3+age*38
+  ctx.strokeStyle='rgba(195,242,219,'+(.78*(1-age))+')';ctx.lineWidth=1.5
+  ctx.beginPath();ctx.ellipse(end,floor+1,r,r*.15,0,-.3,pi*1.1);ctx.stroke()
+ }
+ for(let i=0;i<7;i++){
+  const age=(phase*3+i/7)%1
+  const spread=(i-3)*5*age
+  mark(ctx,end+spread,floor-(3+i%3)*16*age*(1-age),1.25*(1-age)+.55,'#d7f9e3b8')
+ }
+ if(view.measure){
+  siteLabel(ctx,'潭面落点 '+number(m.reach)+' m',end-190,floor-72)
+  paintLine(ctx,[[end-18,floor-38],[end,floor-6]],waterGreen,1.8)
+ }
 }
-function drawSlit(ctx,m){
+function drawSlit(ctx,m,t,baseline,view){
  const X=410,Y=185,gap=m.p.width*80,spacing=Math.max(9,m.wave*49),receiverRadius=137
  const wall=(a,b)=>{
   fillShape(ctx,[[a,Y-13],[b,Y-13],[b+4,Y+2],[a,Y+2]],'#3c4740')
@@ -859,20 +945,31 @@ function drawSlit(ctx,m){
   ctx.fillStyle='#8c4931';ctx.fillRect(x-7,Y-20,14,24)
   paintLine(ctx,[[x-6,Y-19],[x+6,Y-19]],'#e4b675',3)
  }
- for(let d=9;d<120;d+=spacing)paintLine(ctx,[[X-63,Y-d],[X+63,Y-d]],'#80dfd9b8',2)
+ const offset=(view.phase*27)%spacing
+ for(let d=spacing-offset;d<120;d+=spacing){
+  paintLine(ctx,[[X-63,Y-d],[X+63,Y-d]],'#215b5b7c',4)
+  paintLine(ctx,[[X-63,Y-d],[X+63,Y-d]],'#c1edd0c5',1.6)
+ }
  const sectors=Array.from({length:36},(_,i)=>m.strength((i+.5)*5-90))
- for(let r=spacing;r<=158;r+=spacing){
+ for(let r=offset||spacing;r<=158;r+=spacing){
   for(const [i,s] of sectors.entries()){
-   ctx.strokeStyle='rgba(79,192,168,'+(.13+.84*Math.sqrt(s))+')'
-   ctx.lineWidth=2.7;ctx.beginPath();ctx.arc(X,Y,r,i*rad*5,(i+1)*rad*5);ctx.stroke()
+   const fade=limit((158-r)/24)*limit(r/12),strength=Math.sqrt(s)*fade
+   ctx.strokeStyle='rgba(26,112,96,'+(.55*strength)+')'
+   ctx.lineWidth=5;ctx.beginPath();ctx.arc(X,Y,r,i*rad*5,(i+1)*rad*5);ctx.stroke()
+   ctx.strokeStyle='rgba(182,248,214,'+(.87*strength)+')'
+   ctx.lineWidth=1.8;ctx.stroke()
   }
  }
  const angle=(90-m.p.receiver)*rad,target=[X+receiverRadius*Math.cos(angle),Y+receiverRadius*Math.sin(angle)]
- paintLine(ctx,[[X,Y],[X,Y+150]],'#e3d9b680',1.8,[5,6])
- paintLine(ctx,[[X,Y],target],inkGold,2,[7,5])
- mark(ctx,...target,13,'#192e29');mark(ctx,...target,7,inkGold)
- siteLabel(ctx,'门洞 '+number(m.p.width,2)+' m',X-155,Y-58)
- siteLabel(ctx,'接收 '+m.p.receiver+'°',target[0]+16,target[1]-13)
+ ellipse(ctx,target[0]+2,target[1]+3,11,6,'#152b2390')
+ mark(ctx,...target,10,'#374c40');mark(ctx,...target,7,inkGold)
+ mark(ctx,target[0]-1,target[1]-2,2.5,'#f8dba3')
+ if(view.measure){
+  paintLine(ctx,[[X,Y],[X,Y+150]],'#e3d9b680',1.8,[5,6])
+  paintLine(ctx,[[X,Y],target],inkGold,2,[7,5])
+  siteLabel(ctx,'门洞 '+number(m.p.width,2)+' m',X-155,Y-58)
+  siteLabel(ctx,'接收 '+m.p.receiver+'°',target[0]+16,target[1]-13)
+ }
 }
 function pineTarget(ctx,x,y,height,color){
  ctx.save();ctx.translate(x,y);ctx.scale(height/74,height/74)
@@ -887,84 +984,127 @@ function lensLayout(p){
  const center=455,base=214,q=102
  return {center,base,q,object:center-p.object*q,screen:center+p.screen*q}
 }
-function drawLens(ctx,m){
+function drawLens(ctx,m,t,baseline,view){
  const {center,base,q,object,screen}=lensLayout(m.p),image=center+m.image*q,h=47
  const screenImageY=base+h*m.p.screen/m.p.object
  const oy=base+h*Math.abs(m.magnification)
  // 月洞边的光具导轨。松形测试片、透镜与光屏共享同一光轴。
  const rail=285
- fillShape(ctx,[[173,rail],[717,rail],[745,rail+13],[154,rail+13]],'#9f8052')
+ const woodgrain=ctx.createLinearGradient(0,rail-3,0,rail+17)
+ woodgrain.addColorStop(0,'#d1ae74');woodgrain.addColorStop(.42,'#95754b');woodgrain.addColorStop(1,'#5e482f')
+ fillShape(ctx,[[173,rail],[717,rail],[745,rail+13],[154,rail+13]],woodgrain)
  paintLine(ctx,[[154,rail+13],[745,rail+13]],'#483929',8)
  paintLine(ctx,[[166,rail+5],[733,rail+5]],'#e7c384',2)
  for(let i=0;i<23;i++)paintLine(ctx,[[181+i*24,rail+2],[181+i*24,rail+8]],'#70563c',1)
- for(const x of [object,center,screen])paintLine(ctx,[[x,base+18],[x,rail]],'#52483a',8)
- paintLine(ctx,[[173,base],[740,base]],'#e1e9be77',1,[5,5])
- ctx.fillStyle='#315347eb';ctx.fillRect(object-26,base-56,52,61)
- pineTarget(ctx,object,base-4,53,'#f2d394')
- ellipse(ctx,center,base,12,57,'#3b847c')
- ellipse(ctx,center,base,6,56,'#b1e2ca')
+ for(const x of [object,center,screen]){
+  ellipse(ctx,x,rail+5,22,5,'#453c2da8')
+  paintLine(ctx,[[x,base+18],[x,rail]],'#584d3d',8)
+  paintLine(ctx,[[x-1.5,base+19],[x-1.5,rail]],'#b09060',2)
+ }
+ if(view.measure)paintLine(ctx,[[173,base],[740,base]],'#e1e9be77',1,[5,5])
+ const board=ctx.createLinearGradient(object-28,base-58,object+24,base)
+ board.addColorStop(0,'#52695c');board.addColorStop(1,'#193932')
+ ctx.fillStyle=board;ctx.fillRect(object-26,base-56,52,61)
+ ctx.strokeStyle='#95835c';ctx.lineWidth=2.5;ctx.strokeRect(object-26,base-56,52,61)
+ ctx.save();ctx.shadowColor='#ffd87a';ctx.shadowBlur=8;pineTarget(ctx,object,base-4,53,'#f5d79b');ctx.restore()
  ctx.save();ctx.beginPath();ctx.rect(center-282,96,577,192);ctx.clip()
  const apex=[object,base-h],projection=[image,oy]
- paintLine(ctx,[apex,[center,base-h],projection],inkGold,2)
- paintLine(ctx,[apex,[center,base],projection],waterGreen,2)
- if(image>center&&screen>image){
-  for(const y of [base-h,base])paintLine(ctx,[projection,[screen,oy+(oy-y)*(screen-image)/(image-center)]],y===base?waterGreen:inkGold,1.6,[5,4])
+ const intercept=y=>y+(oy-y)*(screen-center)/(image-center)
+ const A=[center,base-h],B=[center,base],C=[screen,intercept(base-h)],D=[screen,intercept(base)]
+ const shine=ctx.createLinearGradient(object,base,screen,base)
+ shine.addColorStop(0,'#e8bd6e09');shine.addColorStop(.55,'#dfd7a141');shine.addColorStop(1,'#b9e6c438')
+ fillShape(ctx,[apex,A,B],shine)
+ if(screen>image){
+  fillShape(ctx,[A,projection,B],shine);fillShape(ctx,[projection,C,D],shine)
+ }else fillShape(ctx,[A,C,D,B],shine)
+ if(view.measure){
+  paintLine(ctx,[apex,A,C],inkGold,1.7)
+  paintLine(ctx,[apex,B,D],waterGreen,1.7)
+  if(screen<image)paintLine(ctx,[C,projection,D],'#e4e6c19a',1.4,[4,5])
+  if(image<741)mark(ctx,...projection,4,rose)
  }
- if(image<741)mark(ctx,...projection,4,rose)
  ctx.restore()
- const sy=limit(screenImageY,base+11,base+47)
- fillShape(ctx,[[screen-12,base-59],[screen+19,base-65],[screen+19,rail-10],[screen-12,rail-6]],'#d7d1a9')
- paintLine(ctx,[[screen-12,base-60],[screen-12,rail-6]],'#fff4ca',3)
- ctx.save();ctx.beginPath();ctx.rect(screen-10,base-61,27,118);ctx.clip()
- ctx.filter='blur('+Math.min(11,m.blur*210).toFixed(2)+'px)'
- pineTarget(ctx,screen+3,sy-Math.min(screenImageY-base,52),-Math.min(screenImageY-base,52),'#405346')
+ const glass=ctx.createLinearGradient(center-13,base-57,center+13,base+57)
+ glass.addColorStop(0,'#e6f8c9');glass.addColorStop(.25,'#85c8b4b8');glass.addColorStop(.64,'#396e6cb0');glass.addColorStop(1,'#c5edcf')
+ ellipse(ctx,center,base,12,57,'#575d47');ellipse(ctx,center,base,9,54,glass)
+ ctx.save();ctx.strokeStyle='#c8f6db';ctx.lineWidth=1.3;ctx.beginPath();ctx.ellipse(center-2,base-4,6,49,0,pi*.8,pi*1.75);ctx.stroke();ctx.restore()
+ const panel=[[screen-13,base-59],[screen+32,base-66],[screen+32,rail-10],[screen-13,rail-6]]
+ fillShape(ctx,panel,'#655b46')
+ fillShape(ctx,[[screen-10,base-55],[screen+28,base-61],[screen+28,rail-13],[screen-10,rail-10]],'#d9d3ab')
+ paintLine(ctx,[[screen-13,base-59],[screen-13,rail-6]],'#f1d9a3',2)
+ const projectedHeight=Math.min(screenImageY-base,49)
+ ctx.save();ctx.beginPath();ctx.rect(screen-10,base-57,38,118);ctx.clip()
+ ctx.filter='blur('+Math.min(9,m.blur*180).toFixed(2)+'px)'
+ pineTarget(ctx,screen+9,base,-Math.max(5,projectedHeight),'#405346')
  ctx.restore()
- siteLabel(ctx,'光屏 '+number(m.p.screen)+' m',screen-61,86)
+ if(view.measure)siteLabel(ctx,'光屏 '+number(m.p.screen)+' m',screen-61,86)
 }
-function drawTea(ctx,m,t){
+function drawTea(ctx,m,t,baseline,view){
  const temp=m.temperature(t),heat=limit((temp-m.p.room)/(m.p.start-m.p.room))
  const center=412,lip=251,waterY=lip+23-17*(m.p.volume-100)/300,lidded=m.p.lid==='盖着'
  const glaze=ctx.createLinearGradient(center-85,0,center+90,0)
  glaze.addColorStop(0,'#2e5b54');glaze.addColorStop(.42,'#91ba9f');glaze.addColorStop(1,'#36655b')
- fillShape(ctx,[[199,300],[560,285],[663,328],[118,354]],'#805437')
- paintLine(ctx,[[118,354],[663,328]],'#a97c4e',5)
+ const grain=ctx.createLinearGradient(0,286,0,355)
+ grain.addColorStop(0,'#ad8657');grain.addColorStop(.55,'#8a603f');grain.addColorStop(1,'#60432e')
+ const table=[[199,300],[560,285],[663,328],[118,354]]
+ fillShape(ctx,table,grain)
+ ctx.save();ctx.beginPath();table.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.clip()
+ for(let i=0;i<27;i++){
+  const y=288+i*3.1
+  paintLine(ctx,Array.from({length:14},(_,j)=>[118+j*42,y-j*1.7+1.9*Math.sin(j*.7+i*1.9)]),i%3?'#e7bb7c30':'#4c332c68',.8+(i%3)*.24)
+ }
+ ctx.restore()
+ paintLine(ctx,[[118,354],[663,328]],'#4b3329',10)
+ paintLine(ctx,[[118,350],[663,324]],'#ba9260',2.5)
  ellipse(ctx,center,316,106,16,'#392b23')
- ellipse(ctx,center,312,100,14,'#968a69')
+ ellipse(ctx,center,312,100,14,'#9a9373')
+ ellipse(ctx,center,310,86,11,'#c2b68d')
  ctx.fillStyle=glaze;ctx.beginPath()
  ctx.moveTo(center-88,lip);ctx.bezierCurveTo(center-81,302,center-52,312,center,312)
  ctx.bezierCurveTo(center+55,312,center+81,302,center+88,lip);ctx.closePath();ctx.fill()
+ ctx.save();ctx.clip()
+ for(let i=0;i<11;i++){
+  const x=center-70+i*14
+  paintLine(ctx,[[x,lip+5],[x+8*Math.sin(i*1.7),lip+21],[x+2,lip+45]],'#c8d9b225',.9)
+ }
+ ctx.restore()
+ paintLine(ctx,[[center-28,310],[center+24,310]],'#49635a',4)
  ellipse(ctx,center,lip,89,20,'#b0c1a0')
  ellipse(ctx,center,lip+1,81,16,'#234941')
  ctx.save();ctx.beginPath();ctx.ellipse(center,lip+5,81,21,0,0,tau);ctx.clip()
- ellipse(ctx,center,waterY,80,18,'#ae733d');ellipse(ctx,center-13,waterY-4,52,5,'#dc9c586c')
+ const liquor=ctx.createRadialGradient(center-33,waterY-6,3,center,waterY,81)
+ liquor.addColorStop(0,'#dbaa61');liquor.addColorStop(.48,'#b67c41');liquor.addColorStop(1,'#76522d')
+ ellipse(ctx,center,waterY,80,18,liquor)
+ ellipse(ctx,center-25,waterY-7,27,3,'#f6d0956a')
  ctx.restore()
  if(lidded){
   ellipse(ctx,center,lip-6,90,20,glaze);ellipse(ctx,center,lip-14,71,14,'#71a394')
   ellipse(ctx,center,lip-29,13,7,'#b4c6a8')
  }else{
-  for(let i=0;i<3;i++){
-   const x=center-30+26*i+4*Math.sin(t*.6+i)
-   ctx.strokeStyle='rgba(231,239,216,'+(.06+.55*heat)+')';ctx.lineWidth=3.5
-   ctx.beginPath();ctx.moveTo(x,lip-10);ctx.bezierCurveTo(x-15,lip-29,x+25,lip-40,x+6,lip-71);ctx.stroke()
+  for(let i=0;i<5;i++){
+   const age=(view.phase*.42+i/5)%1
+   const x=center-28+i*12+16*age,y=lip-10-66*age,drift=9*Math.sin(i+age*6)
+   const vapor=ctx.createLinearGradient(x,y,x+8,y-35)
+   vapor.addColorStop(0,'#e7efd600')
+   vapor.addColorStop(.41,'rgba(231,239,216,'+(.48*heat*(Math.sin(pi*age)))+')')
+   vapor.addColorStop(1,'#e7efd600')
+   ctx.strokeStyle=vapor;ctx.lineWidth=2+9*age
+   ctx.shadowColor='#d5ead877';ctx.shadowBlur=4
+   ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x-10,y-12,x+drift+16,y-20,x+drift,y-35);ctx.stroke()
+   ctx.shadowBlur=0
   }
  }
  paintLine(ctx,[[center+36,lip+8],[center+81,lip-106]],'#343c34',9)
  paintLine(ctx,[[center+36,lip+8],[center+81,lip-106]],'#a7c8b3',3)
  fillShape(ctx,[[center+71,lip-108],[center+100,lip-97],[center+94,lip-82],[center+65,lip-93]],'#393d35')
- siteLabel(ctx,'探针 '+number(temp,1)+' °C',center+99,lip-110)
+ const reading=ctx.createLinearGradient(center+71,lip-108,center+100,lip-82)
+ reading.addColorStop(0,'#626b54');reading.addColorStop(1,'#354c41')
+ fillShape(ctx,[[center+73,lip-104],[center+95,lip-96],[center+91,lip-88],[center+69,lip-96]],reading)
+ if(view.measure)siteLabel(ctx,'探针 '+number(temp,1)+' °C',center+99,lip-110)
 }
-function drawBranch(ctx,m,t){
- const im=loadLabPlate(5),rest=[520,260],shift=-32*Math.tanh(m.x(t)/.024)
- // 从树干一侧到枝梢逐步弯曲取景。鸟与它脚下的枝条使用同一位移。
- if(im.naturalWidth&&Math.abs(shift)>.1){
-  const at=x=>shift*limit((x-168)/(rest[0]-168))
-  const sx=im.naturalWidth/820,sy=im.naturalHeight/366
-  for(let x=168;x<820;x+=4){
-   ctx.save();ctx.translate(x,at(x))
-   ctx.drawImage(im,x*sx,0,4*sx,366*sy,0,0,4,366)
-   ctx.restore()
-  }
- }
+function drawBranch(ctx,m,t,baseline,view){
+ if(!view.measure)return
+ const rest=[520,260],shift=branchDisplacement(m,t)
  const tip=[rest[0],rest[1]+shift]
  paintLine(ctx,[[rest[0],rest[1]],[rest[0]+117,rest[1]]],'#edf0c58f',1.8,[6,5])
  paintLine(ctx,[tip,[rest[0]+97,tip[1]]],waterGreen,2.4)
@@ -975,14 +1115,16 @@ function archLayout(p){
  const left=168,right=652,base=191,rise=Math.min(131,395*p.rise/p.span)
  return {left,right,base,point:u=>[lerp(left,right,u),base+7*u-4*rise*u*(1-u)]}
 }
-function drawArch(ctx,m,t,baseline){
+function drawArch(ctx,m,t,baseline,view){
  const {left,right,base,point}=archLayout(m.p)
  const arch=Array.from({length:65},(_,i)=>point(i/64))
  const lift=(path,dx,dy)=>path.map(([x,y])=>[x+dx,y+dy])
- if(baseline)paintLine(ctx,Array.from({length:65},(_,i)=>archLayout(baseline.p).point(i/64)),inkGold,2,[7,6])
+ if(view.measure&&baseline)paintLine(ctx,Array.from({length:65},(_,i)=>archLayout(baseline.p).point(i/64)),inkGold,2,[7,6])
  const support=point(0),end=point(1)
  for(const [x,y] of [support,end]){
-  fillShape(ctx,[[x-25,y-1],[x,y-10],[x+27,y-2],[x+27,y+30],[x-25,y+30]],'#777d64')
+  const stone=ctx.createLinearGradient(x-25,y-4,x+27,y+29)
+  stone.addColorStop(0,'#bfb58c');stone.addColorStop(.35,'#949678');stone.addColorStop(1,'#575f50')
+  fillShape(ctx,[[x-25,y-1],[x,y-10],[x+27,y-2],[x+27,y+30],[x-25,y+30]],stone)
   for(let k=1;k<4;k++)paintLine(ctx,[[x-25,y+k*7],[x+27,y+k*7]],'#a4a785',1.2)
  }
  const far=lift(arch,13,-12)
@@ -991,24 +1133,46 @@ function drawArch(ctx,m,t,baseline){
   const [x,y]=point(i/18)
   paintLine(ctx,[[x+13,y-12],[x+13,y-30]],'#9f4630',3)
  }
- fillShape(ctx,far.concat([...arch].reverse()),'#ca9b64')
+ const boards=ctx.createLinearGradient(0,base-130,0,base+12)
+ boards.addColorStop(0,'#e5b77c');boards.addColorStop(.55,'#bb8e55');boards.addColorStop(1,'#805238')
+ fillShape(ctx,far.concat([...arch].reverse()),boards)
  for(let i=0;i<=37;i++){
   const [x,y]=point(i/37)
   paintLine(ctx,[[x,y],[x+13,y-12]],'#805e3b',1.1)
  }
- paintLine(ctx,lift(arch,0,11),'#612b20',18)
- paintLine(ctx,lift(arch,0,10),'#a44b32',13)
+ paintLine(ctx,lift(arch,0,13),'#502c21',20)
+ const lacquer=ctx.createLinearGradient(0,base-140,0,base+25)
+ lacquer.addColorStop(0,'#c57049');lacquer.addColorStop(.42,'#a64732');lacquer.addColorStop(1,'#602c24')
+ paintLine(ctx,lift(arch,0,10),lacquer,15)
  paintLine(ctx,lift(arch,0,4),'#d7a464',2)
+ paintLine(ctx,lift(arch,0,15),'#d49b617f',1.2)
  for(let i=0;i<=18;i++){
   const [x,y]=point(i/18)
-  paintLine(ctx,[[x,y+3],[x,y-22]],'#c45d3e',4)
+  paintLine(ctx,[[x,y+3],[x,y-22]],'#733727',5)
+  paintLine(ctx,[[x-1,y+1],[x-1,y-23]],'#cd764b',2.4)
   mark(ctx,x,y-23,2.3,'#e2b574')
  }
  paintLine(ctx,lift(arch,0,-20),'#a33d28',4)
- const [x,y]=point(m.p.position/100)
+ paintLine(ctx,lift(arch,0,-22),'#e6a573',1.2)
+ const u=m.p.position/100,[x,y]=point(u),prev=point(u-.004),next=point(u+.004)
  const w=19+m.p.load*.42
- fillShape(ctx,[[x-w/2,y-9],[x-w/2+8,y-15],[x+w/2+8,y-15],[x+w/2,y-9],[x+w/2,y+2],[x-w/2,y+2]],'#4e5042')
- mark(ctx,x-9,y+3,4,'#232a22');mark(ctx,x+9,y+3,4,'#232a22')
+ ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(next[1]-prev[1],next[0]-prev[0]))
+ ellipse(ctx,2,7,w*.69,4.8,'#2d1f1b5b')
+ fillShape(ctx,[[-w/2,-13],[-w/2+7,-19],[w/2+7,-19],[w/2,-13]],'#d2a66c')
+ fillShape(ctx,[[-w/2,-13],[w/2,-13],[w/2,1],[-w/2,1]],'#664531')
+ paintLine(ctx,[[-w/2,-6],[w/2,-6]],'#ad8158',1.4)
+ for(let i=0;i<Math.ceil(m.p.load/8);i++){
+  const sx=-w/2+4+(i%3)*(w-5)/3,sy=-21-4*Math.floor(i/3)
+  ellipse(ctx,sx+2,sy,5.2,4.5,'#8c8871')
+  paintLine(ctx,[[sx-1,sy-3],[sx+3,sy-4]],'#d7c6a0',1.5)
+ }
+ for(const a of [-w*.32,w*.32]){
+  mark(ctx,a,2,5.6,'#2b2e25');mark(ctx,a,2,3.8,'#ba9360')
+  const angle=x/5.6
+  paintLine(ctx,[[a-3*Math.cos(angle),2+3*Math.sin(angle)],[a+3*Math.cos(angle),2-3*Math.sin(angle)]],'#49473a',1)
+ }
+ ctx.restore()
+ if(!view.measure)return
  const force=56/Math.max(12,m.p.load,m.thrust)
  arrow(ctx,[x,y-24-m.p.load*force],[x,y-24],inkGold)
  for(const [[a,b],react,sign] of [[support,m.left,-1],[end,m.right,1]]){
@@ -1022,22 +1186,32 @@ function drawArch(ctx,m,t,baseline){
  siteLabel(ctx,'跨度 '+number(m.p.span,2)+' m',left+12,298)
  if(395*m.p.rise/m.p.span>131)siteLabel(ctx,'拱高显示压缩',641,300)
 }
-function drawWaves(ctx,m,t){
- const X=393,Y=205,rx=80,ry=34,view=.48,origin=.052
+function drawWaves(ctx,m,t,baseline,view){
+ const X=393,Y=205,rx=80,ry=34,extent=.48,origin=.052
  const left=X-rx,right=X+rx
  const total=m.waves.reduce((sum,p)=>sum+p[2],0)
- const scale=x=>left+(x+origin)/view*(right-left)
+ const scale=x=>left+(x+origin)/extent*(right-left)
  ctx.save();ctx.beginPath();ctx.ellipse(X,Y,rx,ry,0,0,tau);ctx.clip()
  const deep=ctx.createLinearGradient(0,Y-38,0,Y+35)
- deep.addColorStop(0,'#367d71');deep.addColorStop(1,'#163d38')
+ deep.addColorStop(0,'#295749');deep.addColorStop(.48,'#357c70');deep.addColorStop(1,'#173d3a')
  ellipse(ctx,X,Y,rx,ry,deep)
+ const reflection=ctx.createRadialGradient(X-21,Y-13,1,X-21,Y-13,67)
+ reflection.addColorStop(0,'#ecd29a38');reflection.addColorStop(1,'#ecd29a00')
+ ellipse(ctx,X-12,Y-5,rx,ry,reflection)
  for(let x=left;x<right;x+=2){
-  const at=(x-left)/(right-left)*view-origin
+  const at=(x-left)/(right-left)*extent-origin
   const eta=m.waves.reduce((sum,[k,w,a])=>sum+a*Math.cos(k*at-w*t),0)/total
-  const glow=.22+eta*.21
-  paintLine(ctx,[[x,Y-ry],[x-6,Y+ry]],'rgba(147,243,210,'+glow+')',2)
+  const glow=Math.abs(eta)
+  const tone=eta>=0?'186,247,218':'5,45,43'
+  const alpha=.04+.66*glow
+  ctx.strokeStyle='rgba('+tone+','+alpha+')';ctx.lineWidth=2.4
+  ctx.beginPath();ctx.moveTo(x+4,Y-ry)
+  ctx.bezierCurveTo(x+3,Y-ry*.45,x-4,Y+ry*.47,x-6,Y+ry);ctx.stroke()
+  if(eta>.47)paintLine(ctx,[[x-2,Y-8],[x-4,Y+15]],'rgba(238,255,222,'+(.43*glow)+')',.8)
  }
+ ctx.strokeStyle='#c4d4b9a6';ctx.lineWidth=1.35;ctx.beginPath();ctx.ellipse(X,Y,rx-1,ry-1,0,.22,pi*.86);ctx.stroke()
  ctx.restore()
+ if(!view.measure)return
  const crest=scale(m.phase*t),group=scale(m.group*t)
  for(const [x,color,anchor,word] of [[crest,inkGold,[318,96],'参考波峰'],[group,waterGreen,[486,118],'波包中心']]){
   if(x>=right)continue
@@ -1060,7 +1234,7 @@ const physicsModelSpecs=[
 ]
 const graphPalette=['#176e61','#783c86','#a04427']
 let ridgeLabView=false
-const physics={index:1,time:0,last:0,lastGraph:0,frame:0,playing:false,model:null,
+const physics={index:1,time:0,last:0,lastGraph:0,frame:0,playing:false,model:null,measure:true,visualTime:0,
  params:physicsStations.map(station=>Object.fromEntries(station.inputs.map(i=>[i.key,i.value]))),
  sessions:new Map()}
 const experimentTabs=physicsStations.map((station,i)=>{
@@ -1136,18 +1310,38 @@ function chartCanvas(ctx,m,session,compact=false){
 }
 function syncTime(){
  const m=physics.model
- $('physicsTime').value=m.duration?physics.time/m.duration:0
+ const progress=m.duration?physics.time/m.duration:0,timeline=$('physicsTime')
+ timeline.value=progress;timeline.style.setProperty('--v',100*progress+'%')
  $('physicsClock').textContent=number(physics.time,m.timeUnit==='min'?1:2)+' '+(m.timeUnit||'s')
 }
-function stageCanvas(ctx,m,session,t){
- stageSurface(ctx,physics.index)
- physicsStations[physics.index].draw(ctx,m,t,session.baseline)
+function syncPlayback(){
+ const m=physics.model
+ if(!m?.duration)return
+ const first={0:'放下滑珠',1:'播放射流',4:'开始计时',5:'观察振动',7:'拨动水面'}
+ const again={0:'再放一次',4:'重新计时',5:'再看一次',7:'再拨一次'}
+ $('physicsPlay').textContent=physics.playing?'暂停':physics.time>=m.duration?(again[physics.index]||first[physics.index]):
+  physics.time>0?'继续':first[physics.index]
+}
+function stageCanvas(ctx,m,session,t,view={measure:true,phase:t}){
+ stageSurface(ctx,physics.index,m,t,view.phase)
+ physicsStations[physics.index].draw(ctx,m,t,session.baseline,view)
 }
 function drawLabScene(){
  const canvas=$('fallPlot'),ctx=canvas.getContext('2d')
  ctx.setTransform(canvas.width/820,0,0,canvas.height/366,0,0)
- stageCanvas(ctx,physics.model,labSession(),physics.time)
+ stageCanvas(ctx,physics.model,labSession(),physics.time,{measure:physics.measure,phase:physics.visualTime})
 }
+// 声场和桥景可保持缓慢动势，不推进实验计时或曲线。
+let labAmbientTimer=0
+function refreshLabAmbient(){
+ clearTimeout(labAmbientTimer);labAmbientTimer=0
+ if(!$('fallLab').open||document.hidden||reduced.matches||![2,6].includes(physics.index))return
+ labAmbientTimer=setTimeout(()=>{
+  physics.visualTime+=.052
+  drawLabScene();refreshLabAmbient()
+ },52)
+}
+reduced.addEventListener('change',refreshLabAmbient)
 function drawLabGraph(){
  const canvas=$('physicsGraph'),ctx=canvas.getContext('2d')
  ctx.setTransform(canvas.width/820,0,0,canvas.height/300,0,0)
@@ -1159,23 +1353,30 @@ function animateExperiment(stamp){
  if(!physics.last||stamp-physics.last>=37){
   const dt=physics.last?Math.min(.13,(stamp-physics.last)/1000):0
   physics.last=stamp
+  physics.visualTime+=dt
   const duration=physics.model.duration
   // 热过程以固定速度的时间压缩播放，位置仍来自温度方程。
-  const speed=physics.model.timeUnit==='min'?duration/9:physics.index===7?.27:1
-  physics.time=(physics.time+dt*speed)%duration;syncTime();drawLabScene()
-  if(stamp-physics.lastGraph>=180){physics.lastGraph=stamp;drawLabGraph()}
+  const speed=physics.model.timeUnit==='min'?duration/12:physics.index===7?.24:physics.index===0?.73:1
+  const continuous=physics.index===1||(physics.index===5&&physics.model.p.mode==='稳态扫频')
+  const next=physics.time+dt*speed
+  physics.time=continuous?next%duration:Math.min(next,duration)
+  syncTime();drawLabScene()
+  const finished=!continuous&&next>=duration
+  if(finished||stamp-physics.lastGraph>=180){physics.lastGraph=stamp;drawLabGraph()}
+  if(finished){stopExperiment();return}
  }
  physics.frame=requestAnimationFrame(animateExperiment)
 }
 function stopExperiment(){
  if(physics.frame)cancelAnimationFrame(physics.frame)
  physics.frame=0;physics.last=0;physics.playing=false
- if($('physicsPlay'))$('physicsPlay').textContent='播放'
+ syncPlayback()
 }
 function playExperiment(){
  if(!physics.model.duration||document.hidden)return
+ if(physics.time>=physics.model.duration){physics.time=0;syncTime();drawLabScene();drawLabGraph()}
  physics.playing=true;physics.last=0
- $('physicsPlay').textContent='暂停'
+ syncPlayback()
  if(!physics.frame)physics.frame=requestAnimationFrame(animateExperiment)
 }
 function populateInputs(station){
@@ -1249,17 +1450,17 @@ function computeExperiment(){
  $('measureXLabel').firstChild.textContent=m.axes[0]+' '
  $('measureYLabel').firstChild.textContent=m.axes[1]+' '
  $('physicsFitResult').textContent=''
- syncTime();renderPrediction();updateRecords();drawLabScene();drawLabGraph()
+ syncTime();syncPlayback();renderPrediction();updateRecords();drawLabScene();drawLabGraph()
 }
 function selectExperiment(index){
- stopExperiment();physics.index=index;physics.time=0
+ stopExperiment();physics.index=index;physics.time=0;physics.visualTime=0
  const station=physicsStations[index]
  $('physicsCourse').textContent=station.course;$('labTitle').textContent=station.title
  $('physicsTask').textContent=station.task;$('physicsVisualNote').textContent=station.note
  $('physicsSite').textContent=station.site
  const canvas=$('fallPlot')
  canvas.setAttribute('aria-label',station.site+'。'+station.note)
- canvas.toggleAttribute('data-drag',[2,3,6].includes(index))
+ canvas.dataset.drag=index===1?'height':[2,3,6].includes(index)?'control':'tap'
  $('physicsModel').textContent=station.model;$('physicsQuestion').textContent=station.question
  $('physicsEquation').textContent=physicsModelSpecs[index].equation
  $('physicsAssumption').textContent=physicsModelSpecs[index].limits
@@ -1268,6 +1469,7 @@ function selectExperiment(index){
  $('prediction').replaceChildren(new Option('先作一个预测',''),...station.choices.map((s,i)=>new Option(s,i)))
  for(const [i,tab] of experimentTabs.entries())tab.setAttribute('aria-pressed',String(i===index))
  populateInputs(station);computeExperiment()
+ refreshLabAmbient()
  if(!reduced.matches)playExperiment()
 }
 function openExperiment(){
@@ -1391,7 +1593,12 @@ function exportExperimentCsv(){
 }
 $('observe').onclick=$('walkExperiment').onclick=openExperiment
 $('labClose').onclick=()=>$('fallLab').close()
-$('fallLab').addEventListener('close',()=>{stopExperiment();invalidate()})
+$('fallLab').addEventListener('close',()=>{stopExperiment();refreshLabAmbient();invalidate()})
+$('siteMarks').onclick=()=>{
+ physics.measure=!physics.measure
+ $('siteMarks').setAttribute('aria-pressed',String(physics.measure))
+ drawLabScene()
+}
 $('labWater').onclick=()=>{
  const id=physics.index
  if(sceneFailed){
@@ -1415,7 +1622,7 @@ $('labWater').onclick=()=>{
 }
 // 场景中的小车、接收器和光屏共用原来的参数滑杆。
 const stageView=$('fallPlot')
-let activeStageDrag=null
+let activeStageDrag=null,sceneTap=null
 function stagePointer(event){
  const rect=stageView.getBoundingClientRect()
  return [(event.clientX-rect.left)*820/rect.width,(event.clientY-rect.top)*366/rect.height]
@@ -1423,7 +1630,17 @@ function stagePointer(event){
 stageView.onpointerdown=event=>{
  if(event.button!==0||activeStageDrag)return
  const [x,y]=stagePointer(event),i=physics.index,p=physics.model.p
+ const hit=i===0&&Math.hypot(x-292,y-87)<65||
+  i===4&&Math.hypot((x-412)/108,(y-260)/74)<=1||
+  i===5&&Math.hypot((x-520)/90,(y-215)/86)<=1||
+  i===7&&Math.hypot((x-393)/88,(y-205)/46)<=1
+ if(hit){
+  sceneTap={pointer:event.pointerId,index:i,x,y};return
+ }
  let control=null
+ if(i===1&&Math.abs(x-361)<61&&Math.abs(y-(338-p.drop*28))<55){
+  control={name:'drop',value:(_,b)=>p.drop+(y-b)/28}
+ }
  if(i===2&&y>178&&Math.hypot(x-410,y-185)<190){
   control={name:'receiver',value:(a,b)=>Math.atan2(a-410,Math.max(1,b-185))/rad}
  }
@@ -1446,11 +1663,24 @@ stageView.onpointermove=event=>{
  input.value=limit(value,+input.min,+input.max)
  input.dispatchEvent(new Event('input',{bubbles:true}))
 }
+stageView.onpointerup=event=>{
+ if(sceneTap?.pointer!==event.pointerId)return
+ const [x,y]=stagePointer(event),tap=sceneTap
+ sceneTap=null
+ if(physics.index!==tap.index||Math.hypot(x-tap.x,y-tap.y)>23)return
+ if(tap.index===4){
+  const lid=$('experiment-lid')
+  lid.value=physics.model.p.lid==='盖着'?'开盖':'盖着'
+  lid.dispatchEvent(new Event('input',{bubbles:true}))
+ }
+ physics.time=0;syncTime();drawLabScene();drawLabGraph();playExperiment()
+}
+stageView.onpointercancel=()=>{sceneTap=null}
 stageView.onlostpointercapture=()=>{activeStageDrag=null}
 $('physicsPlay').onclick=()=>physics.playing?stopExperiment():playExperiment()
 $('physicsTime').oninput=e=>{
  stopExperiment();physics.time=+e.target.value*physics.model.duration
- syncTime();drawLabScene();drawLabGraph()
+ syncTime();syncPlayback();drawLabScene();drawLabGraph()
 }
 $('physicsSeries').onchange=e=>{
  const session=labSession(),m=physics.model;session.series=+e.target.value
@@ -1513,6 +1743,7 @@ $('physicsCsv').onclick=exportExperimentCsv
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden&&physics.frame){cancelAnimationFrame(physics.frame);physics.frame=0;physics.last=0}
  else if($('fallLab').open&&physics.playing&&!physics.frame)playExperiment()
+ refreshLabAmbient()
 })
 
 let width,height,ratio,frame=0,last=0,engine=null,cameraFrame,flight=null,hold=0,dirty=true
