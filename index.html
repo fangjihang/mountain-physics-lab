@@ -2,9 +2,12 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1816"><title>山中物理实验室｜大学物理互动展</title>
+<meta name="theme-color" content="#0b1816"><title>山中物理实验室</title>
 <meta name="description" content="在八处山景中观察和测量物理现象，比较模型、记录数据并导出实验结果。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='4' fill='%23ab3521'/%3E%3Cpath d='M8 15V30H32V15M20 6V30' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<!-- Three.js r170 and OrbitControls are distributed under the MIT License.
+     Upstream source: https://github.com/mrdoob/three.js/tree/r170
+     License: https://github.com/mrdoob/three.js/blob/r170/LICENSE -->
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.min.js"},"scopes":{"https://cdn.jsdelivr.net/npm/three@0.170.0/":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}}
 </script>
@@ -291,6 +294,41 @@ button.labClose{padding:0 12px;white-space:nowrap;border:1px solid #ab946e65}
 #siteMarks[aria-pressed=true]{color:#a7e4cf}
 #siteMarks::before{content:'';display:inline-block;margin-right:5px;width:7px;height:7px;border:1px solid currentColor;border-radius:50%;vertical-align:1px}
 #siteMarks[aria-pressed=true]::before{background:currentColor}
+#scenePoster img{mask-image:radial-gradient(ellipse 68% 65% at 50% 49%,#000 61%,transparent 98%)}
+#liveLab{position:absolute;z-index:4;right:var(--edge);top:clamp(82px,13vh,129px);width:min(310px,27vw);max-height:calc(100svh - 230px);overflow:auto;overscroll-behavior:contain;padding:17px 17px 12px;color:#eae0c7;background:linear-gradient(145deg,#122722ed,#0c1918ef);border:1px solid #b89d685c;border-radius:3px 3px 12px 3px;box-shadow:0 12px 42px #06120f65;scrollbar-width:thin}
+#liveLab h2{font:clamp(22px,2.2vw,34px)/1.22 var(--brush);margin:5px 0}
+#liveLab p{font:13px/1.5 var(--kai);color:#cfcdb6}
+#liveLab .live-meta{display:flex;justify-content:space-between;align-items:center;gap:5px;color:#d3ad71;font:11px/1.3 system-ui}
+#liveLab #liveClose{min-width:35px;min-height:37px;color:#dfccaa;font-size:20px}
+#liveLab .physics-controls{padding:0;margin-top:11px;border:0}
+#liveLab .physics-time{padding:0;margin-top:7px}
+#liveLab .physics-input input{height:28px}
+#liveLab .physics-spec{margin-top:7px}
+#liveLab .physics-analysis{margin-top:8px}
+#liveLab .physics-grid{display:block}
+#liveLab .physics-buttons button{min-height:40px}
+#liveLab summary{cursor:pointer;padding:8px 0;color:#ddc9a5;font:13px/1.45 system-ui}
+#liveLab #jumpToGraph{display:none}
+#liveLab .live-tools{display:flex;gap:9px;flex-wrap:wrap;margin-top:3px}
+#liveLab .live-tools button{min-height:40px;padding:0 4px;font:12px/1.4 system-ui;color:#aee0c9}
+#liveLab #physicsGraph{height:auto}
+[data-live] > aside,[data-live] .actions,[data-live] .timeline,[data-live] .legend,[data-live] #walkExperiment{display:none}
+[data-live] footer{display:block;max-width:850px;left:50%;transform:translateX(-50%);width:100%}
+[data-live] #field:after{display:none}
+[data-live] header{z-index:5;isolation:isolate}
+[data-live] header::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-65px calc(-1 * var(--edge)) -24px;background:linear-gradient(#0b1b18cf,#0b1b187b 65%,transparent)}
+[data-live] footer{z-index:3}
+[data-live] footer::before{content:"";position:absolute;inset:-15px -50vw 0;z-index:-1;pointer-events:none;background:linear-gradient(transparent,#0a1816bf)}
+@media(max-width:760px){
+ #liveLab{top:auto;right:12px;left:12px;bottom:calc(102px + env(safe-area-inset-bottom));width:auto;max-height:33svh;padding:9px 12px 10px}
+ #liveLab h2{font-size:23px;margin:0 0 3px}
+ #liveLab .live-meta{font-size:10px}
+ #liveLab .physics-controls{gap:3px 12px;margin-top:5px}
+ #liveLab .physics-metrics{margin:4px 0}
+ #liveLab .live-tools button{min-height:36px}
+ [data-live][data-walk] #walkPad{bottom:calc(37svh + 104px);left:12px}
+ [data-live][data-walk] #walkHint{bottom:calc(34svh + 108px);right:12px;left:auto;transform:none;white-space:normal;max-width:47vw}
+}
 .physics-figure-heading select{font:12px system-ui;background:#19382e;border:1px solid #a38b64;color:#ece5d0;min-height:32px}
 #labWater{min-height:44px;padding:0 6px;color:#edcf9f;border:0;font:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#c8a57688}
 .physics-spec{margin:5px 0 9px;border-top:1px solid #b6a27958;padding:9px 0 0}
@@ -377,7 +415,7 @@ button.labClose{padding:0 12px;white-space:nowrap;border:1px solid #ab946e65}
 </div>
 <canvas id="grain" aria-hidden="true"></canvas>
 <header>
-<div class="brand"><svg viewBox="0 0 36 39" aria-hidden="true"><path d="M1 1L35 0 36 37 0 39Z" fill="currentColor"/><path stroke="#fff4d2" stroke-width="1.4" d="M4 4H32V34H4ZM8 11V27H28V11M16 7V24H11V15M20 7V24H25V15M8 30H28" fill="none"/></svg><b>山中物理</b><span>大学物理互动展</span></div>
+<div class="brand"><svg viewBox="0 0 36 39" aria-hidden="true"><path d="M1 1L35 0 36 37 0 39Z" fill="currentColor"/><path stroke="#fff4d2" stroke-width="1.4" d="M4 4H32V34H4ZM8 11V27H28V11M16 7V24H11V15M20 7V24H25V15M8 30H28" fill="none"/></svg><b>山中物理</b></div>
 <div class="links">
 <button id="home" aria-pressed="true">全山</button><button id="plan" aria-pressed="false">字形</button>
 <button id="walkIn" aria-pressed="false">入山</button><button id="tour" aria-pressed="false">巡景</button>
@@ -388,7 +426,7 @@ button.labClose{padding:0 12px;white-space:nowrap;border:1px solid #ab946e65}
 <div class="word"><svg viewBox="0 0 200 190" id="character" role="group" aria-label="山字笔画"></svg><span class="stamp">物理</span></div>
 <div class="captions"><h1 id="title">山中物理实验室</h1></div>
 <p id="verse"></p><output id="strokeInfo"></output>
-<div id="entryActions"><button id="observe">开始实验</button><button id="loadScene">进入三维</button></div>
+<div id="entryActions"><button id="observe">开始实验</button><button id="loadScene">展开山景</button></div>
 <button id="buildFromGlyph" hidden>用这个字生成构件</button>
 </aside>
 <div class="actions" aria-label="镜头">
@@ -403,6 +441,13 @@ button.labClose{padding:0 12px;white-space:nowrap;border:1px solid #ab946e65}
 <button id="walkExperiment">本站实验</button>
 <div id="walkPad" aria-label="移动方向"><button data-move="w" aria-label="前进">↑</button><button data-move="a" aria-label="向左">←</button><button data-move="s" aria-label="后退">↓</button><button data-move="d" aria-label="向右">→</button></div>
 </div>
+<section id="liveLab" hidden aria-label="现场实验">
+ <div class="live-meta"><span id="liveCourse"></span><button id="liveClose" aria-label="收起实验控制">×</button></div>
+ <h2 id="liveTitle"></h2><p id="liveTask"></p>
+ <div class="live-tools"><button id="liveMarks" aria-pressed="true">测量标记</button><button id="liveNear" hidden>近看装置</button></div>
+ <div id="liveTime"></div><div id="liveControls"></div>
+ <details id="liveData"><summary>曲线、记录与实验分析</summary><div id="liveDataBody"></div></details>
+</section>
 <div id="cutPanel" hidden><label for="cutDepth">剖切进深<button id="cutClose" aria-label="关闭剖面">收起</button></label><input id="cutDepth" type="range" min="-5.5" max="7.5" step=".05" value="3.25" aria-label="剖切进深"></div>
 <footer>
 <div class="timeline">
@@ -410,19 +455,17 @@ button.labClose{padding:0 12px;white-space:nowrap;border:1px solid #ab946e65}
 <div class="sliding"><label for="progress"><span id="growLabel">场景构建</span> <output id="percentage">100%</output></label><input id="progress" type="range" min="0" max="100" step=".1" value="100" aria-label="场景构建进度"></div>
 </div>
 <nav id="stops" class="navi" aria-label="选择实验景位"></nav>
-<div class="legend"><span>拖动环看　滚轮推近</span><a href="https://github.com/mrdoob/three.js/blob/r170/LICENSE" target="_blank" rel="noopener noreferrer">Three.js · MIT</a></div>
+<div class="legend"><span>拖动环看　滚轮推近</span></div>
 </footer>
 <dialog id="manual" aria-labelledby="caption">
 <button id="close" style="position:absolute;top:12px;right:10px" aria-label="关闭">✕</button>
 <div class="identity">山中物理实验室</div><h2 id="caption">使用指南</h2>
-<p>点「开始实验」，选择滑珠、射流、声场等八项实验。先作预测，再调参数、取样和比较。可将模拟读数与自己录入的实测数据一起导出。</p>
-<p>点「进入三维」查看实验对应的山景。可以入山漫游，也可以用「字形」查看笔画和景物结构的关系。</p>
+<p>点击山下的八个字，进入对应的实景实验。可以直接操作山中的装置，也可用旁边的参数面板精确调节、取样和比较。</p>
+<p>点「入山」沿山径行走，到实验景位时自动展开现场控制；点「全山」回到总览。场景中的「曲线、记录与实验分析」可导出实验数据。</p>
 <div class="study" aria-label="场景与构件工具">
 <button id="studioOpen">构件工坊</button><button id="lookDown">俯看山形</button><button id="section" aria-pressed="false">剖面</button><button id="wire" aria-pressed="false">线框</button><button id="plate">导出白底 PNG</button>
 </div>
 <p>拖动可环看，双指或滚轮可缩放。用「场景构建」滑杆查看山形从笔画到立体的过程。</p>
-<small id="engine">实验可离线使用。三维山景在点开后加载。</small>
-<small>山石、草木、建筑与纸纹均由代码绘制。<a href="https://github.com/mrdoob/three.js/tree/r170" target="_blank" rel="noopener noreferrer">Three.js r170 与 OrbitControls</a> 采用 <a href="https://github.com/mrdoob/three.js/blob/r170/LICENSE" target="_blank" rel="noopener noreferrer">MIT 许可</a>。</small>
 </dialog>
 <dialog id="studioMenu" class="wideDialog" aria-labelledby="studioTitle">
 <button class="closeDialog" data-close="studioMenu" aria-label="关闭">✕</button>
@@ -451,7 +494,7 @@ button.labClose{padding:0 12px;white-space:nowrap;border:1px solid #ab946e65}
  <nav class="physics-tabs" id="physicsTabs" aria-label="八项物理实验"></nav>
  <div class="physics-grid">
   <figure class="physics-view">
-   <div class="physics-figure-heading"><span id="physicsSite"></span><div class="site-actions"><button id="siteMarks" aria-pressed="true" title="显示或隐藏景中的测量标记">测量标记</button><button id="labWater">到三维景位</button></div></div>
+   <div class="physics-figure-heading"><span id="physicsSite"></span><div class="site-actions"><button id="siteMarks" aria-pressed="true" title="显示或隐藏景中的测量标记">测量标记</button><button id="labWater">入山观察</button></div></div>
    <canvas id="fallPlot" width="1230" height="549" role="img" aria-label="物理装置与模拟状态"></canvas>
    <div class="physics-time" id="physicsTimeBar"><button id="physicsPlay">暂停</button><input id="physicsTime" type="range" min="0" max="1" step=".001" aria-label="模拟时刻"><output id="physicsClock"></output></div>
    <figcaption id="physicsVisualNote"></figcaption>
@@ -499,7 +542,7 @@ const limit=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)),lerp=(a,b,t)=>a+(b-a)*t
 function ease(n){n=limit(n);return n*n*(3-2*n)}
 const exhibitName='山中物理实验室'
 const places=[
- ['山','全景','SHĀN',exhibitName,'从瀑布、拱桥和水波出发\n做预测，读数据，检验模型',0,7,0,6,11,1],
+ ['山','滑珠','SHĀN',exhibitName,'从瀑布、拱桥和水波出发\n做预测，读数据，检验模型',0,7,0,6,11,1],
  ['水','射流','SHUǏ','瀑布射流','调水头与落差\n测出水速度和落点',-2.93,5.47,1.65,-21,11,1.79],
  ['门','声场','MÉN','门洞声场','改变门洞宽度与声频率\n比较门外各方位的声强',.62,2.38,7.67,-23,16,3.57],
  ['间','成像','JIĀN','月洞成像','在月洞旁移动光屏\n测像距，反推焦距',4.57,5.95,1.92,-13,12,4.06],
@@ -1234,6 +1277,8 @@ const physicsModelSpecs=[
 ]
 const graphPalette=['#176e61','#783c86','#a04427']
 let ridgeLabView=false
+const liveLab={index:-1,pending:null,homes:null}
+const labIsOpen=()=>liveLab.index>=0||$('fallLab').open
 const physics={index:1,time:0,last:0,lastGraph:0,frame:0,playing:false,model:null,measure:true,visualTime:0,
  params:physicsStations.map(station=>Object.fromEntries(station.inputs.map(i=>[i.key,i.value]))),
  sessions:new Map()}
@@ -1327,6 +1372,7 @@ function stageCanvas(ctx,m,session,t,view={measure:true,phase:t}){
  physicsStations[physics.index].draw(ctx,m,t,session.baseline,view)
 }
 function drawLabScene(){
+ if(liveLab.index>=0){invalidate();return}
  const canvas=$('fallPlot'),ctx=canvas.getContext('2d')
  ctx.setTransform(canvas.width/820,0,0,canvas.height/366,0,0)
  stageCanvas(ctx,physics.model,labSession(),physics.time,{measure:physics.measure,phase:physics.visualTime})
@@ -1335,7 +1381,7 @@ function drawLabScene(){
 let labAmbientTimer=0
 function refreshLabAmbient(){
  clearTimeout(labAmbientTimer);labAmbientTimer=0
- if(!$('fallLab').open||document.hidden||reduced.matches||![2,6].includes(physics.index))return
+ if(!labIsOpen()||document.hidden||reduced.matches||![2,6].includes(physics.index))return
  labAmbientTimer=setTimeout(()=>{
   physics.visualTime+=.052
   drawLabScene();refreshLabAmbient()
@@ -1349,7 +1395,7 @@ function drawLabGraph(){
 }
 function animateExperiment(stamp){
  physics.frame=0
- if(!$('fallLab').open||document.hidden||!physics.playing)return
+ if(!labIsOpen()||document.hidden||!physics.playing)return
  if(!physics.last||stamp-physics.last>=37){
   const dt=physics.last?Math.min(.13,(stamp-physics.last)/1000):0
   physics.last=stamp
@@ -1472,13 +1518,74 @@ function selectExperiment(index){
  refreshLabAmbient()
  if(!reduced.matches)playExperiment()
 }
-function openExperiment(){
+function openOfflineExperiment(index=1){
  interrupt();state.play=false
  walking.keys.clear()
- const index=ridgeLabView?0:state.stop||1
  if(!$('fallLab').open)$('fallLab').showModal()
  selectExperiment(index)
  $('fallLab').scrollTop=0
+}
+function activateLiveLab(index){
+ if(liveLab.index===index&&!$('liveLab').hidden)return
+ stopExperiment()
+ if(!liveLab.homes){
+  const pairs=[[$('physicsTimeBar'),$('liveTime')],[document.querySelector('.physics-controls'),$('liveControls')],[document.querySelector('.physics-chart'),$('liveDataBody')],[document.querySelector('.physics-analysis'),$('liveDataBody')]]
+  liveLab.homes=pairs.map(([element,destination])=>{
+   const anchor=document.createComment('实验面板位置')
+   element.before(anchor);destination.append(element)
+   return [element,anchor]
+  })
+ }
+ liveLab.index=index
+ $('liveLab').hidden=false;$('page').dataset.live=''
+ $('liveCourse').textContent=physicsStations[index].course
+ $('liveTitle').textContent=physicsStations[index].title
+ $('liveTask').textContent=physicsStations[index].task
+ $('liveNear').hidden=!walking.active
+ $('liveMarks').setAttribute('aria-pressed',String(physics.measure))
+ $('liveData').open=false;$('liveLab').scrollTop=0
+ selectExperiment(index)
+ invalidate()
+}
+function closeLiveLab(){
+ if(liveLab.index<0)return
+ stopExperiment();liveLab.index=-1
+ for(const [element,anchor] of liveLab.homes){anchor.replaceWith(element)}
+ liveLab.homes=null
+ $('liveLab').hidden=true;delete $('page').dataset.live
+ refreshLabAmbient();invalidate()
+}
+const labCameras=[
+ [3.48,4.72,3.65,-13,18,5.1],
+ [-2.53,3.48,2.45,-22,11,2.85],
+ [.65,1.94,7.65,5,59,4.65],
+ [4.55,5.65,2.26,-36,17,8.3],
+ [-7.95,6.80,1.76,8,28,12.1],
+ [10.44,10.78,-1.55,12,16,9.5],
+ [-3.65,3.25,4.13,-7,43,3.5],
+ [9.05,2.46,4.96,-145,45,12]
+]
+function visitLab(index){
+ if(sceneFailed){openOfflineExperiment(index);return}
+ if(!engine){
+  liveLab.pending=index;requestScene(()=>{liveLab.pending=null;visitLab(index)});return
+ }
+ if(walking.active){arriveWalk(index);return}
+ trace.active=false;state.section=state.wire=false;studyUI()
+ focusPlace(index)
+ if(index===0)ridgeLabView=true
+ const [x,y,z,yaw,pitch,zoom]=labCameras[index]
+ const to={x,y,z,yaw,pitch,zoom}
+ if(flight){to.yaw=flight.from.yaw+((yaw-flight.from.yaw)%360+540)%360-180;flight.to=to}
+ else Object.assign(state,to)
+ activateLiveLab(index)
+ uiKey='';invalidate()
+}
+function openExperiment(){
+ walking.keys.clear()
+ const index=ridgeLabView?0:state.stop||1
+ if(walking.active&&engine)activateLiveLab(state.stop)
+ else visitLab(index)
 }
 function captureCondition(){
  return {conditions:stationKey(),group:conditionKey(),series:labSession().series}
@@ -1549,8 +1656,8 @@ function canvasParagraph(ctx,value,x,y,width){
  return y+34
 }
 function saveExperiment(){
- const index=physics.index,plate=loadLabPlate(index)
- if(!plate.complete){
+ const index=physics.index,plate=liveLab.index<0?loadLabPlate(index):null
+ if(plate&&!plate.complete){
   plate.decode().catch(()=>{}).finally(()=>{
    if(physics.index===index&&$('fallLab').open)saveExperiment()
   })
@@ -1562,7 +1669,14 @@ function saveExperiment(){
  ctx.fillStyle='#f4efdf';ctx.fillRect(0,0,canvas.width,canvas.height)
  label(ctx,exhibitName+' · '+station.title,70,77,'#17352c',46)
  label(ctx,station.course,74,121,'#4c654f',25)
- ctx.save();ctx.translate(70,151);ctx.scale(1.58,1.58);stageCanvas(ctx,m,session,physics.time);ctx.restore()
+ ctx.save();ctx.translate(70,151);ctx.scale(1.58,1.58)
+ if(liveLab.index>=0&&engine){
+  engine.render(cameraFrame)
+  const source=engine.renderer.domElement,scale=Math.min(820/source.width,366/source.height)
+  ctx.fillStyle='#142a24';ctx.fillRect(0,0,820,366)
+  ctx.drawImage(source,(820-source.width*scale)/2,(366-source.height*scale)/2,source.width*scale,source.height*scale)
+ }else stageCanvas(ctx,m,session,physics.time)
+ ctx.restore()
  ctx.save();ctx.translate(70,756);ctx.scale(1.58,1.58);chartCanvas(ctx,m,session);ctx.restore()
  m.metrics.forEach(([name,value],i)=>label(ctx,name+'  '+value,78+(i%2)*660,1278+Math.floor(i/2)*42,'#203e34',25))
  let y=1404
@@ -1597,12 +1711,20 @@ $('fallLab').addEventListener('close',()=>{stopExperiment();refreshLabAmbient();
 $('siteMarks').onclick=()=>{
  physics.measure=!physics.measure
  $('siteMarks').setAttribute('aria-pressed',String(physics.measure))
+ $('liveMarks').setAttribute('aria-pressed',String(physics.measure))
  drawLabScene()
 }
+$('liveMarks').onclick=$('siteMarks').onclick
+$('liveClose').onclick=closeLiveLab
+$('liveNear').onclick=()=>{
+ const index=liveLab.index
+ exitWalk(false);visitLab(index)
+}
+$('liveData').addEventListener('toggle',()=>{if($('liveData').open&&liveLab.index>=0)drawLabGraph()})
 $('labWater').onclick=()=>{
  const id=physics.index
  if(sceneFailed){
-  $('physicsFeedback').textContent='三维暂未连接，可继续在本站测量。'
+  $('physicsFeedback').textContent='山景暂不可用，可继续在本站测量。'
   return
  }
  $('fallLab').close()
@@ -1742,7 +1864,7 @@ $('saveExperiment').onclick=saveExperiment
 $('physicsCsv').onclick=exportExperimentCsv
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden&&physics.frame){cancelAnimationFrame(physics.frame);physics.frame=0;physics.last=0}
- else if($('fallLab').open&&physics.playing&&!physics.frame)playExperiment()
+ else if(labIsOpen()&&physics.playing&&!physics.frame)playExperiment()
  refreshLabAmbient()
 })
 
@@ -1756,7 +1878,7 @@ const bridgeStop=places.findIndex(place=>place[0]==='桥')
 const cameraKeys=['x','y','z','yaw','pitch','zoom']
 const cameraPose=()=>Object.fromEntries(cameraKeys.map(key=>[key,state[key]]))
 let wholeMountain=cameraPose(),bridgeReturn=null
-const walking={active:false,position:null,yaw:0,pitch:0,eye:.8,keys:new Set(),prior:null,drag:null}
+const walking={active:false,position:null,yaw:0,pitch:0,eye:.8,keys:new Set(),prior:null,drag:null,nearLab:-1}
 let seed=324601
 function random(){seed=seed*16807%2147483647;return seed/2147483647}
 const R=(a,b)=>lerp(a,b,random()),pick=a=>a[Math.floor(random()*a.length)]
@@ -2633,9 +2755,7 @@ function sceneDetails(){
    const a=i*tau/32,b=(i+1)*tau/32
    rod(ring(a,.216,.317),ring(b,.216,.317),.033,.033,0xc4b79d,6)
   }
-  rod([0,.196,0],[0,.218,0],.285,.282,0x385d55,32)
-  for(let i=0;i<4;i++)tuft(-.146+i*.095,.225,.025+.034*Math.sin(i*3),.053,.006,.039,0x588352,12)
- }),7,7.46,2.198,4.06,1,.72,.17)
+ }),7,9.05,2.198,4.96,1,.72,.17)
  put(model('观巢台',builder=>{
   laySteps(builder,birdWalk,.72,wood,true,true,.41)
   builder.box(6.15,4.959,2.72,.71,.15,.76,wood,0xc59958)
@@ -2768,8 +2888,8 @@ function frameCamera(){
  const t=ease((state.pitch-29)/59)
  const px=lerp(Math.min(width*(phone?.032:.0242),height*(phone?.0258:.0329)),Math.min(width*(phone?.031:.024),height*.033),t)
  const zoom=state.zoom,m=px*zoom
- const sx=(phone?.5:.565)*width
- const sy=(phone?.512:.461)*height
+ const sx=(liveLab.index>=0?(phone?.5:.42):(phone?.5:.565))*width
+ const sy=(liveLab.index>=0?(phone?.34:.46):(phone?.512:.461))*height
  const x=state.x,z=state.z,y=studio.active?state.y:state.y*ease((state.progress-.22)/.375)
  const cx=c*x-s*z-(sx-width*.5)/m,cy=v*y-u*(x*s+z*c)+(sy-height*.5)/m
  return {s,c,u,v,cx,cy,px,m,project(x,y,z){
@@ -2790,7 +2910,7 @@ function crane(ctx,x,y,scale,angle){
 function overlay(f){
  const ctx=guide.getContext('2d'),w=width,h=height,phone=w<=620&&h>w
  ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h)
- if(walking.active){field.style.setProperty('--fade',0);return}
+ if(walking.active||liveLab.index>=0){field.style.setProperty('--fade',0);return}
  if(studio.active){field.style.setProperty('--fade',.62);return}
  const ambient=.3*ease((state.progress-.27)/.27)*limit(1-(state.zoom-1)*1.25)*(1-ease((state.pitch-22)/42))
  field.style.setProperty('--fade',Math.max(ease((state.zoom-1.04)/.62),(state.stop&&flight)?0:(state.stop?1:0)))
@@ -3314,6 +3434,389 @@ function studioScene(T,scene){
  return {update,batch}
 }
 // 六 · Three.js 主场景。正交相机、OrbitControls、阴影与实例化绘制。
+/* 现场实验装置。共享原山景坐标、材质光照和相机，计算仍使用原有模型。 */
+function mountainExperiments(T,scene,terrainMeshes){
+ const root=new T.Group();root.name='山中八处实验装置';scene.add(root)
+ const units=new Map(),vec=(x=0,y=0,z=0)=>new T.Vector3(x,y,z)
+ const materials={
+  bronze:new T.MeshStandardMaterial({color:0xb68a47,metalness:.55,roughness:.38}),
+  wood:new T.MeshStandardMaterial({color:0x785338,roughness:.77}),
+  red:new T.MeshStandardMaterial({color:0xa34c30,roughness:.48}),
+  stone:new T.MeshStandardMaterial({color:0xbcaf8c,roughness:.82}),
+  ink:new T.MeshStandardMaterial({color:0x26382f,roughness:.55}),
+  jade:new T.MeshStandardMaterial({color:0x679c86,metalness:.08,roughness:.29}),
+  light:new T.MeshBasicMaterial({color:0xd6f5ce}),
+  blue:new T.MeshBasicMaterial({color:0x76e6db,transparent:true,opacity:.78}),
+  gold:new T.MeshBasicMaterial({color:0xffd283,transparent:true,opacity:.92}),
+  cinnabar:new T.MeshBasicMaterial({color:0xec795f,transparent:true,opacity:.95})
+ }
+ const unitBox=new T.BoxGeometry(1,1,1),unitRod=new T.CylinderGeometry(1,1,1,12),unitSphere=new T.SphereGeometry(1,16,12)
+ function mesh(parent,geometry,material){
+  const o=new T.Mesh(geometry,material);parent.add(o);o.receiveShadow=true;return o
+ }
+ function box(parent,x,y,z,w,h,d,material=materials.wood){
+  const o=mesh(parent,unitBox,material);o.position.set(x,y,z);o.scale.set(w,h,d);return o
+ }
+ function sphere(parent,r,material=materials.gold){
+  const o=mesh(parent,unitSphere,material);o.scale.setScalar(r);return o
+ }
+ function bar(parent,r,material=materials.bronze){
+  const o=mesh(parent,unitRod,material);o.userData.radius=r;return o
+ }
+ function between(o,a,b,r=o.userData.radius){
+  const A=vec(...a),B=vec(...b),d=B.clone().sub(A)
+  o.position.copy(A).lerp(B,.5);o.scale.set(r,Math.max(.0001,d.length()),r)
+  o.quaternion.setFromUnitVectors(vec(0,1,0),d.normalize())
+ }
+ function rod(parent,a,b,r,material=materials.bronze){const o=bar(parent,r,material);between(o,a,b);return o}
+ function line(parent,n,material){
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(new Float32Array(n*3),3))
+  const o=new T.Line(geo,material);o.frustumCulled=false;parent.add(o);return o
+ }
+ function points(o,list){
+  const a=o.geometry.attributes.position
+  for(let i=0;i<list.length;i++)a.setXYZ(i,...list[i])
+  a.needsUpdate=true;o.geometry.setDrawRange(0,list.length)
+ }
+ function arrow3(parent,material){
+  const g=new T.Group();parent.add(g)
+  const ink=new T.MeshBasicMaterial({color:0x173026,depthTest:false,depthWrite:false})
+  const color=material.clone();color.depthTest=false;color.depthWrite=false
+  const outline=bar(g,.048,ink),outlineTip=mesh(g,new T.ConeGeometry(.104,.19,12),ink)
+  const shaft=bar(g,.029,color),tip=mesh(g,new T.ConeGeometry(.082,.15,12),color)
+  outline.renderOrder=outlineTip.renderOrder=31;shaft.renderOrder=tip.renderOrder=32
+  return {g,shaft,tip,outline,outlineTip}
+ }
+ function arrowAt(a,start,end){
+  const p=vec(...start),q=vec(...end),d=q.clone().sub(p),l=d.length()
+  a.g.visible=l>.025
+  if(!a.g.visible)return
+  d.normalize();const length=Math.min(.15,l*.4)
+  between(a.shaft,start,q.clone().addScaledVector(d,-length).toArray())
+  a.tip.position.copy(q).addScaledVector(d,-length*.5);a.tip.scale.y=length/.15
+  a.tip.quaternion.setFromUnitVectors(vec(0,1,0),d)
+  between(a.outline,start,q.clone().addScaledVector(d,-length*.86).toArray())
+  a.outlineTip.position.copy(a.tip.position);a.outlineTip.quaternion.copy(a.tip.quaternion)
+  a.outlineTip.scale.y=length/.15
+ }
+ function tag(o,action){o.userData.labAction=action;return o}
+ function tube(parent,material){
+  const o=new T.InstancedMesh(unitRod,material,32)
+  o.instanceMatrix.setUsage(T.DynamicDrawUsage);o.frustumCulled=false;parent.add(o);return o
+ }
+ function setTube(tube,path,r){
+  const matrix=new T.Matrix4(),rotation=new T.Quaternion(),axis=vec(0,1,0)
+  for(let i=0;i<32;i++){
+   const a=vec(...path[i]),b=vec(...path[i+1]),d=b.clone().sub(a),length=d.length()
+   rotation.setFromUnitVectors(axis,d.normalize())
+   matrix.compose(a.lerp(b,.5),rotation,vec(r,Math.max(.0001,length),r));tube.setMatrixAt(i,matrix)
+  }
+  tube.instanceMatrix.needsUpdate=true
+ }
+ const rippleMaterial=new T.LineBasicMaterial({color:0xc4f6df,transparent:true,opacity:.7})
+ const guideMaterial=new T.LineBasicMaterial({color:0xe3ce8b,transparent:true,opacity:.7})
+ const beamMaterial=new T.MeshBasicMaterial({color:0xf0d799,transparent:true,opacity:.67})
+ const bridgeMesh=terrainMeshes.find(o=>o.name==='朱桥'),treeMesh=terrainMeshes.find(o=>o.name==='虬枝')
+ const bridgeBase=bridgeMesh?.geometry.attributes.position.array.slice()
+ const treeBase=treeMesh?.geometry.attributes.position.array.slice()
+ const treeIndices=[]
+ if(treeBase)for(let i=0;i<treeBase.length;i+=3){
+  const x=treeBase[i],y=treeBase[i+1]
+  if(x>.72&&y>1.15)treeIndices.push([i+1,Math.min(1,Math.max(0,(x-.72)/.58))])
+ }
+ let bridgeRise=.958,lastTreeShift=0
+ const bridgeCurve=(x,rise)=>rise*Math.sin(pi*limit((x+6.91)/6.52))
+ function reshapeBridge(rise){
+  if(!bridgeMesh||Math.abs(rise-bridgeRise)<.0001)return
+  const old=bridgeRise;bridgeRise=rise;const pos=bridgeMesh.geometry.attributes.position
+  for(let i=0;i<bridgeBase.length;i+=3)pos.array[i+1]=bridgeBase[i+1]+bridgeCurve(bridgeBase[i],rise)-bridgeCurve(bridgeBase[i],.958)
+  pos.needsUpdate=true;bridgeMesh.geometry.computeVertexNormals()
+  for(const p of bridgeDeck)p[1]=2.49+bridgeCurve(p[0],rise)
+  if(walking.active){
+   const [x,y,z]=walking.position
+   if(x>=-6.91&&x<=-.39&&Math.abs(z-4.13)<.55&&Math.abs(y-(2.49+bridgeCurve(x,old)))<.35){
+    const dy=bridgeCurve(x,rise)-bridgeCurve(x,old);walking.position[1]+=dy;walking.eye+=dy
+   }
+  }
+ }
+ function bendTree(shift){
+  if(!treeMesh||Math.abs(shift-lastTreeShift)<.0002)return
+  lastTreeShift=shift;const a=treeMesh.geometry.attributes.position
+  for(const [i,w] of treeIndices)a.array[i]=treeBase[i]+shift*w*w
+  a.needsUpdate=true
+ }
+ const ridgeStart=[3.92,5.22,2.96],ridgeScale=.36
+ const ridgeDir=[-.62,.784]
+ function buildRidge(g){
+  const base=box(g,...ridgeStart,.27,.09,.32,materials.wood);tag(base,'replay')
+  const finish=box(g,0,0,0,.31,.09,.38,materials.wood)
+  const legs=[bar(g,.04,materials.wood),bar(g,.04,materials.wood)]
+  const colors=[materials.bronze,materials.red,materials.jade]
+  const tracks=colors.map((color,i)=>({
+   rails:[tube(g,color),tube(g,color)],bead:tag(sphere(g,.055,[materials.gold,materials.cinnabar,materials.blue][i]),'replay')
+  }))
+  const at=(p,i,side=0)=>[ridgeStart[0]+ridgeDir[0]*p[1]*ridgeScale+(i-1)*.15+side*.046,ridgeStart[1]-p[2]*ridgeScale,ridgeStart[2]+ridgeDir[1]*p[1]*ridgeScale-(i-1)*.06]
+  let last=''
+  return {update(m,t){
+   const key=m.p.drop+'|'+m.p.span
+   if(key!==last){
+    last=key
+    tracks.forEach(({rails},i)=>rails.forEach((r,j)=>{
+     const path=Array.from({length:33},(_,k)=>at(m.tracks[i][Math.round(k*(m.tracks[i].length-1)/32)],i,j?1:-1))
+     setTube(r,path,.021)
+    }))
+    const end=at(m.tracks[0].at(-1),1)
+    finish.position.set(...end)
+    for(const [i,p] of [ridgeStart,end].entries())between(legs[i],[p[0],p[1]-.55,p[2]],p)
+   }
+   tracks.forEach(({bead},i)=>{bead.position.set(...at(trackAt(m.tracks[i],t),i));bead.position.y+=.055})
+  }}
+ }
+ const jetX=-2.30,jetZ=1.57,jetScale=.68,jetFloor=.08
+ const jetAt=h=>[jetX,jetFloor+h*jetScale,jetZ]
+ function buildJet(g){
+  rod(g,[jetX+.19,.12,jetZ-.09],[jetX+.19,7,jetZ-.09],.058,materials.wood)
+  for(let i=1;i<=10;i++){
+   const y=jetFloor+i*jetScale
+   rod(g,[jetX+.13,y,jetZ-.08],[jetX+.25,y,jetZ-.08],.014,materials.stone)
+  }
+  const nozzle=tag(new T.Group(),'drop');g.add(nozzle)
+  box(nozzle,.06,.09,-.15,.23,.24,.34,materials.jade)
+  rod(nozzle,[0,0,-.23],[0,0,0],.063,materials.bronze)
+  const level=box(nozzle,.059,.12,-.151,.18,.025,.27,materials.blue)
+  const stream=tube(g,new T.MeshStandardMaterial({color:0x7fcabf,transparent:true,opacity:.79,roughness:.21,metalness:.1}))
+  const drops=Array.from({length:18},()=>sphere(g,.039,materials.light))
+  const rings=Array.from({length:3},()=>line(g,49,rippleMaterial))
+  let last=''
+  return {update(m,t){
+   const key=m.p.head+'|'+m.p.drop
+   if(key!==last){
+    last=key;nozzle.position.set(...jetAt(m.p.drop));level.position.y=.015+m.p.head*.26
+    const path=Array.from({length:33},(_,i)=>{const [x,y]=m.sample(m.duration*i/32);return [jetX,jetFloor+y*jetScale,jetZ+x*jetScale]})
+    setTube(stream,path,.032+.017*Math.sqrt(m.p.head))
+   }
+   const phase=t/m.duration
+   drops.forEach((o,i)=>{const [x,y]=m.sample(m.duration*((phase+i/drops.length)%1));o.position.set(jetX+.014*Math.sin(i*5),jetFloor+y*jetScale,jetZ+x*jetScale)})
+   const end=jetZ+m.reach*jetScale
+   rings.forEach((o,i)=>{const age=(phase+i/3)%1,r=.03+age*.28
+    points(o,Array.from({length:49},(_,j)=>[jetX+r*Math.cos(j*tau/48),.07+age*.004,end+r*Math.sin(j*tau/48)]))
+   })
+  }}
+ }
+ const gateCenter=[.65,2.13,7.03],gateRadius=1.57
+ const gateReceiver=angle=>[gateCenter[0]+gateRadius*Math.sin(angle*rad),gateCenter[1],gateCenter[2]+gateRadius*Math.cos(angle*rad)]
+ function buildGate(g){
+  const leaves=[box(g,0,2.50,6.94,1,.86,.085,materials.wood),box(g,0,2.50,6.94,1,.86,.085,materials.wood)]
+  const trim=[box(g,0,2.94,6.94,1,.045,.11,materials.bronze),box(g,0,2.94,6.94,1,.045,.11,materials.bronze)]
+  const source=box(g,.65,2.04,6.08,.26,.27,.23,materials.ink)
+  const horn=mesh(g,new T.CylinderGeometry(.055,.136,.17,20),materials.bronze);horn.rotation.x=pi/2;horn.position.set(.65,2.10,6.26)
+  const receiver=tag(sphere(g,.105,materials.bronze),'receiver'),stand=bar(g,.027,materials.ink)
+  const fieldGeo=new T.BufferGeometry(),count=7*36*2
+  fieldGeo.setAttribute('position',new T.BufferAttribute(new Float32Array(count*3),3))
+  fieldGeo.setAttribute('color',new T.BufferAttribute(new Float32Array(count*3),3))
+  const waves=new T.LineSegments(fieldGeo,new T.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.85}));waves.frustumCulled=false;g.add(waves)
+  const direct=line(g,2,guideMaterial)
+  return {update(m,t,view){
+   const half=m.p.width*.42,w=Math.max(.06,1.24-half)
+   for(let i=0;i<2;i++){const sign=i?1:-1,x=.65+sign*(half+w/2);leaves[i].position.x=trim[i].position.x=x;leaves[i].scale.x=trim[i].scale.x=w}
+   const p=gateReceiver(m.p.receiver);receiver.position.set(...p)
+   between(stand,[p[0],Math.max(.15,1.85-Math.max(0,p[2]-7.39)*.62),p[2]],p)
+   direct.visible=view.measure;waves.visible=view.active!==false;points(direct,[gateCenter,p])
+   const pos=fieldGeo.attributes.position,color=fieldGeo.attributes.color
+   let n=0;const spacing=Math.max(.23,m.wave*.82),offset=(view.phase*.56)%spacing
+   for(let k=0;k<7;k++){
+    const r=offset+k*spacing
+    for(let j=0;j<36;j++){
+     const angle=-90+5*j,s=Math.sqrt(m.strength(angle+2.5))*limit((2.7-r)/.45)*limit(r/.15)
+     const c=Math.max(.025,s)
+     for(const a of [angle,angle+5]){
+      pos.setXYZ(n,gateCenter[0]+r*Math.sin(a*rad),gateCenter[1]+.015*Math.sin(r),gateCenter[2]+r*Math.cos(a*rad))
+      color.setXYZ(n,.16*c,.88*c,.73*c);n++
+     }
+    }
+   }
+   pos.needsUpdate=true;color.needsUpdate=true
+  }}
+ }
+ const lensCenter=[4.52,5.75,2.26],optScale=.51
+ function pineShape(){
+  const s=new T.Shape();s.moveTo(-.035,-.13);s.lineTo(-.035,-.09);s.lineTo(-.14,-.09);s.lineTo(-.069,-.025);s.lineTo(-.10,-.025);s.lineTo(0,.12);s.lineTo(.10,-.025);s.lineTo(.069,-.025);s.lineTo(.14,-.09);s.lineTo(.035,-.09);s.lineTo(.035,-.13);s.closePath()
+  return new T.ShapeGeometry(s)
+ }
+ function buildLens(g){
+  const [X,Y,Z]=lensCenter
+  const board=box(g,X,Y-.37,Z,2.48,.09,.24,materials.wood)
+  for(const z of [Z-.079,Z+.079])rod(g,[X-1.26,Y-.31,z],[X+1.26,Y-.31,z],.015,materials.bronze)
+  const feet=Array.from({length:3},()=>box(g,X,Y-.19,Z,.075,.28,.08,materials.ink))
+  const lens=mesh(g,new T.CylinderGeometry(.169,.169,.042,32),new T.MeshPhysicalMaterial({color:0x8fd7c6,transparent:true,opacity:.65,roughness:.18,metalness:.06}))
+  lens.rotation.z=pi/2;lens.position.set(X,Y,Z)
+  const rim=mesh(g,new T.TorusGeometry(.174,.017,10,36),materials.bronze);rim.rotation.y=pi/2;rim.position.copy(lens.position)
+  const source=new T.Group();g.add(source)
+  box(source,0,0,0,.034,.32,.32,materials.ink)
+  const shape=pineShape(),target=mesh(source,shape,new T.MeshBasicMaterial({color:0xffdb8f,side:T.DoubleSide}));target.rotation.y=pi/2;target.position.x=.019
+  const screen=tag(new T.Group(),'screen');g.add(screen)
+  box(screen,0,0,0,.035,.39,.39,materials.wood)
+  box(screen,-.020,0,0,.008,.35,.35,materials.stone)
+  // 光屏上的测试像由当前离焦量生成；屏、透镜、光路均有独立几何。
+  const imageCanvas=document.createElement('canvas');imageCanvas.width=imageCanvas.height=128
+  const imageCtx=imageCanvas.getContext('2d'),texture=new T.CanvasTexture(imageCanvas)
+  texture.colorSpace=T.SRGBColorSpace
+  const projected=mesh(screen,new T.PlaneGeometry(.35,.35),new T.MeshBasicMaterial({map:texture,side:T.DoubleSide}))
+  projected.rotation.y=-pi/2;projected.position.x=-.025
+  const rays=Array.from({length:4},()=>bar(g,.009,beamMaterial))
+  let last=''
+  return {update(m,t,view){
+   const ox=X-m.p.object*optScale,sx=X+m.p.screen*optScale
+   source.position.set(ox,Y,Z);screen.position.set(sx,Y,Z)
+   ;[ox,X,sx].forEach((x,i)=>feet[i].position.x=x)
+   const h=.12,image=X+m.image*optScale,iy=Y-h*m.image/m.p.object
+   const end=y=>y+(iy-y)*(sx-X)/(image-X)
+   const start=[ox,Y+h,Z],A=[X,Y+h,Z],B=[X,Y,Z]
+   ;[[start,A],[start,B],[A,[sx,end(Y+h),Z]],[B,[sx,end(Y),Z]]].forEach(([a,b],i)=>{between(rays[i],a,b);rays[i].visible=view.measure})
+   const key=m.p.focal+'|'+m.p.object+'|'+m.p.screen
+   if(key!==last){
+    last=key;imageCtx.fillStyle='#d8d2ae';imageCtx.fillRect(0,0,128,128)
+    imageCtx.save();imageCtx.filter='blur('+Math.min(14,m.blur*280).toFixed(2)+'px)'
+    pineTarget(imageCtx,64,47,-limit(48*m.p.screen/m.p.object,10,72),'#334d40')
+    imageCtx.restore();texture.needsUpdate=true
+   }
+  }}
+ }
+ const teaCenter=[-7.95,6.69,1.76]
+ function lathe(parent,profile,mat){return mesh(parent,new T.LatheGeometry(profile.map(p=>new T.Vector2(...p)),32),mat)}
+ function buildTea(g){
+  g.position.set(...teaCenter)
+  box(g,0,-.035,0,.57,.055,.36,materials.wood)
+  for(const x of [-.24,.24])for(const z of [-.135,.135])rod(g,[x,-.30,z],[x,-.05,z],.027,materials.wood)
+  const cup=tag(lathe(g,[[.065,0],[.075,.012],[.113,.03],[.144,.115],[.149,.135],[.137,.135],[.127,.112],[.090,.016],[0,.013]],materials.jade),'lid')
+  const saucer=lathe(g,[[0,-.009],[.145,-.009],[.177,.012],[.173,.021],[.13,.009],[0,.009]],materials.stone)
+  const water=mesh(g,new T.CylinderGeometry(1,1,.004,36),new T.MeshPhongMaterial({color:0xad7133,specular:0xf8d79e,shininess:70}))
+  const lid=tag(new T.Group(),'lid');g.add(lid)
+  lathe(lid,[[.15,0],[.14,.018],[.095,.041],[.045,.049],[.012,.049],[0,.046]],materials.jade)
+  const knob=sphere(lid,.022,materials.bronze);knob.position.y=.052
+  rod(g,[.043,.05,.025],[.13,.30,.058],.014,materials.ink)
+  box(g,.132,.31,.058,.065,.074,.045,materials.bronze)
+  const vapors=Array.from({length:4},()=>line(g,17,new T.LineBasicMaterial({color:0xf4f1cc,transparent:true,opacity:.28})))
+  return {update(m,t,view){
+   const volume=(m.p.volume-100)/300,heat=limit((m.temperature(t)-m.p.room)/(m.p.start-m.p.room))
+   water.position.y=.036+.087*volume;water.scale.set(.092+.04*volume,1,.092+.04*volume)
+   const closed=m.p.lid==='盖着';lid.position.set(closed?0:.23,closed?.135:.012,closed?0:-.09);lid.rotation.z=closed?0:.16
+   vapors.forEach((o,i)=>{
+    o.visible=!closed;o.material.opacity=.30*heat
+    const age=(view.phase*.6+i/4)%1
+    points(o,Array.from({length:17},(_,j)=>{const u=j/16;return [.04*Math.sin(i*2+u*4+age*5)+.035*age,u*.19+.13+age*.10,-.032+.022*i+u*.05*Math.sin(age*3)]}))
+   })
+  }}
+ }
+ function buildBird(g){
+  const guide=line(g,2,guideMaterial),dot=sphere(g,.04,materials.gold)
+  return {update(m,t,view,wildlife){
+   const shift=.13*Math.tanh(m.x(t)/.025)
+   bendTree(shift)
+   if(wildlife?.bird.visible){wildlife.bird.position.y+=shift;wildlife.bird.userData.labAction='replay'}
+   const p=[10.68,10.58+shift,-1.45]
+   guide.visible=dot.visible=view.measure;dot.position.set(...p);points(guide,[[10.68,10.58,-1.45],p])
+  }}
+ }
+ function buildBridge(g){
+  const cart=tag(new T.Group(),'position');g.add(cart)
+  box(cart,0,.115,0,.42,.13,.31,materials.wood)
+  box(cart,0,.187,0,.38,.075,.26,materials.bronze)
+  const cargo=Array.from({length:4},(_,i)=>box(cart,(i%2-.5)*.15,.26+Math.floor(i/2)*.09,0,.13,.10,.19,materials.stone))
+  for(const x of [-.15,.15])for(const z of [-.183,.183]){
+   const wheel=mesh(cart,new T.CylinderGeometry(.081,.081,.037,20),materials.ink);wheel.rotation.x=pi/2;wheel.position.set(x,.085,z)
+   const hub=sphere(cart,.031,materials.bronze);hub.position.set(x,.085,z+(z>0?.024:-.024))
+  }
+  const load=arrow3(g,materials.gold),vertical=[arrow3(g,materials.blue),arrow3(g,materials.blue)],horizontal=[arrow3(g,materials.cinnabar),arrow3(g,materials.cinnabar)]
+  const hinges=Array.from({length:3},()=>sphere(g,.053,materials.gold))
+  return {update(m,t,view){
+   const rise=Math.min(2.15,6.52*m.p.rise/m.p.span);reshapeBridge(rise)
+   const x=lerp(-6.91,-.39,m.p.position/100),y=2.49+bridgeCurve(x,rise)
+   cart.position.set(x,y+.03,4.13);cart.rotation.z=Math.atan((rise*pi/6.52)*Math.cos(pi*m.p.position/100))
+   cargo.forEach((o,i)=>o.visible=i<Math.ceil(m.p.load/8))
+   const scale=.9/Math.max(m.p.load,m.thrust,12)
+   arrowAt(load,[x,y+.48+m.p.load*scale,4.60],[x,y+.48,4.60])
+   for(const [i,x] of [-6.91,-.39].entries()){
+    arrowAt(vertical[i],[x,2.5-(i?m.right:m.left)*scale,4.70],[x,2.5,4.70])
+    arrowAt(horizontal[i],[x+(i?1:-1)*m.thrust*scale,2.5,4.70],[x,2.5,4.70])
+   }
+   for(const a of [load,...vertical,...horizontal])a.g.visible=view.measure
+   ;[[-6.91,2.49,4.7],[-3.65,2.49+rise,4.7],[-.39,2.49,4.7]].forEach((p,i)=>{hinges[i].visible=view.measure;hinges[i].position.set(...p)})
+  }}
+ }
+ const basinCenter=[9.05,2.425,4.96],basinR=.282
+ function buildBasin(g){
+  const columns=144,rows=36,vertices=[],indices=[],colors=[],normals=[]
+  for(let j=0;j<=columns;j++){
+   const x=lerp(-basinR,basinR,j/columns),z=Math.sqrt(Math.max(0,basinR**2-x*x))
+   for(let i=0;i<=rows;i++){
+    vertices.push(x,0,lerp(-z,z,i/rows));colors.push(.26,.62,.51);normals.push(0,1,0)
+    if(j&&i){const n=j*(rows+1)+i;indices.push(n-rows-2,n,n-1,n-rows-2,n-rows-1,n)}
+   }
+  }
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.setAttribute('normal',new T.Float32BufferAttribute(normals,3));geo.setIndex(indices)
+  const water=tag(mesh(g,geo,new T.MeshPhongMaterial({vertexColors:true,shininess:58,specular:0x759d92,side:T.DoubleSide})),'replay')
+  water.position.set(...basinCenter)
+  const markers=[sphere(g,.018,materials.gold),sphere(g,.018,materials.blue)]
+  const leaves=Array.from({length:4},(_,i)=>{
+   const o=mesh(g,new T.CircleGeometry(.031+i%2*.008,18,.20,tau-.36),new T.MeshStandardMaterial({color:0x718e50,side:T.DoubleSide,roughness:.73}))
+   o.rotation.x=-pi/2;o.position.set(basinCenter[0]-.12+i*.082,0,basinCenter[2]+.066*Math.sin(i*2.1));return o
+  })
+  const map=x=>basinCenter[0]-basinR+(x+.052)/.48*2*basinR
+  return {update(m,t,view){
+   const pos=geo.attributes.position,c=geo.attributes.color,n=geo.attributes.normal,total=m.waves.reduce((s,p)=>s+p[2],0)
+   const amp=.0065,eta=x=>{
+    const at=(x+basinR)/(2*basinR)*.48-.052
+    return m.waves.reduce((s,[k,w,a])=>s+a*Math.cos(k*at-w*t),0)/total
+   }
+   water.position.y=basinCenter[1]+(m.p.depth-16)*.00065
+   for(let j=0;j<=columns;j++){
+    const x=lerp(-basinR,basinR,j/columns),h=eta(x),slope=amp*(eta(x+.00075)-eta(x-.00075))/.0015,normal=vec(-slope,1,0).normalize()
+    for(let i=0;i<=rows;i++){
+     const k=j*(rows+1)+i
+     pos.setY(k,h*amp);c.setXYZ(k,.10+.04*h,.32+.09*h,.25+.06*h)
+     n.setXYZ(k,normal.x,normal.y,normal.z)
+    }
+   }
+   pos.needsUpdate=true;c.needsUpdate=true;n.needsUpdate=true
+   leaves.forEach(o=>o.position.y=water.position.y+eta(o.position.x-basinCenter[0])*amp+.003)
+   for(const [i,speed] of [m.phase,m.group].entries()){
+    const x=map(speed*t);markers[i].visible=view.measure&&x<basinCenter[0]+basinR
+    markers[i].position.set(x,water.position.y+.036,basinCenter[2])
+   }
+  }}
+ }
+ const builders=[buildRidge,buildJet,buildGate,buildLens,buildTea,buildBird,buildBridge,buildBasin]
+ let active=-1
+ let previousModel=null,previousTime=0,previousView=null
+ function update(index,m,t,view,wildlife){
+  if(index!==active){
+   if(active>=0&&previousModel)units.get(active).update(previousModel,previousTime,{...previousView,measure:false,active:false},wildlife)
+   if(active===5)bendTree(0)
+   active=index
+   if(index>=0&&!units.has(index)){
+    const g=new T.Group();g.name='实验·'+physicsStations[index].glyph;root.add(g);units.set(index,{g,...builders[index](g)})
+   }
+  }
+  if(index>=0&&m){
+   units.get(index).update(m,t,view,wildlife)
+   previousModel=m;previousTime=t;previousView=view
+  }
+ }
+ function targets(index,wildlife){
+  const result=units.has(index)?[units.get(index).g]:[]
+  if(index===5&&wildlife?.bird.visible)result.push(wildlife.bird)
+  return result
+ }
+ function worldPoint(action,value,m){
+  if(action==='drop')return jetAt(value)
+  if(action==='receiver')return gateReceiver(value)
+  if(action==='screen')return [lensCenter[0]+value*optScale,lensCenter[1],lensCenter[2]]
+  const x=lerp(-6.91,-.39,value/100)
+  return [x,2.49+bridgeCurve(x,bridgeRise)+.15,4.13]
+ }
+ return {root,units,update,targets,worldPoint}
+}
 function createScene(T,OrbitControls,context){
  const canvas=$('webgl')
  const renderer=new T.WebGLRenderer({canvas,context,alpha:true})
@@ -3322,11 +3825,12 @@ function createScene(T,OrbitControls,context){
  renderer.shadowMap.enabled=!compactScene();renderer.shadowMap.type=T.PCFSoftShadowMap
  const scene=new T.Scene(),camera=new T.OrthographicCamera(-15,15,12,-12,.1,160)
  const eyeCamera=new T.PerspectiveCamera(61,1,.025,100)
+ const labCamera=new T.PerspectiveCamera(42,1,.025,120)
  const pivot=new T.Vector3(0,7,0)
  camera.position.set(20,30,42)
  const orbit=new OrbitControls(camera,field)
  orbit.enablePan=false;orbit.rotateSpeed=.65;orbit.zoomSpeed=.83
- orbit.target.copy(pivot);orbit.minZoom=.65;orbit.maxZoom=8.5
+ orbit.target.copy(pivot);orbit.minZoom=.65;orbit.maxZoom=14
  orbit.minPolarAngle=.000001;orbit.maxPolarAngle=86*rad
  orbit.touches.TWO=T.TOUCH.DOLLY_ROTATE
  orbit.update()
@@ -3384,6 +3888,7 @@ function createScene(T,OrbitControls,context){
   mesh.userData.records=shape.units;mesh.userData.surface=mesh.material
   meshes.push(mesh);group.add(mesh)
  }
+ const experiments=mountainExperiments(T,scene,meshes)
  let oldP=-1,oldSelect=-1
  let oldWire=null,oldCut=null,oldCutP=null,oldStudio=false
  const selectedMeshes=new Map()
@@ -3473,6 +3978,8 @@ function createScene(T,OrbitControls,context){
    const [x,,z]=walking.position,y=walking.eye,a=walking.yaw,b=walking.pitch
    eyeCamera.position.set(x,y,z)
    eyeCamera.lookAt(x+Math.sin(a)*Math.cos(b),y+Math.sin(b),z-Math.cos(a)*Math.cos(b))
+   if(liveLab.index>=0)eyeCamera.setViewOffset(width,height,width>760?width*.1:0,width<=760?height*.14:0,width,height)
+   else eyeCamera.clearViewOffset()
   }
   ambient.groundColor.setHex(walking.active?0x82654b:0x3a4c3a)
   syncing=true
@@ -3485,13 +3992,45 @@ function createScene(T,OrbitControls,context){
    camera.position.set(f.s*Math.max(f.v,.000001),f.u,f.c*Math.max(f.v,.000001)).multiplyScalar(65).add(pivot)
    camera.updateProjectionMatrix();orbit.update()
   }finally{syncing=false}
+  if(liveLab.index>=0&&!walking.active){
+   const focus=new T.Vector3(state.x,state.y,state.z)
+   const close=liveLab.index===7?(width<=760?2:1.25):liveLab.index===4?(width<=760?2.0:1.65):0
+   const distance=close?close*labCameras[liveLab.index][5]/state.zoom:height/(2*Math.tan(labCamera.fov*rad/2)*f.m)
+   labCamera.position.copy(focus).addScaledVector(new T.Vector3(f.s*f.v,f.u,f.c*f.v),distance)
+   labCamera.lookAt(focus)
+   labCamera.setViewOffset(width,height,width*.5-(width<=760?.5:.42)*width,height*.5-(width<=760?.34:.46)*height,width,height)
+   labCamera.updateMatrixWorld(true)
+  }
   const changed=oldP!==state.progress||oldSelect!==state.stroke
   if(changed)flush();applyStudy();generative.update();updateNature()
+  experiments.root.visible=!studio.active&&!state.section&&!state.wire&&state.progress>.97
+  experiments.update(experiments.root.visible?liveLab.index:-1,physics.model,physics.time,{phase:physics.visualTime,measure:physics.measure},wildlife)
   renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=(studio.active||oldStudio!==studio.active||changed||refreshShadows)&&!state.wire
   oldStudio=studio.active
-  renderer.render(scene,walking.active?eyeCamera:camera)
+  renderer.render(scene,activeCamera())
  }
+ function activeCamera(){return walking.active?eyeCamera:liveLab.index>=0?labCamera:camera}
  const ray=new T.Raycaster();ray.far=camera.far
+ function experimentHit(x,y){
+  if(liveLab.index<0||!experiments.root.visible)return null
+  ray.setFromCamera(new T.Vector2(x/width*2-1,1-y/height*2),activeCamera())
+  for(const hit of ray.intersectObjects(experiments.targets(liveLab.index,wildlife),true)){
+   if(!hit.object.visible)continue
+   let o=hit.object
+   while(o&&o!==scene){if(o.userData.labAction)return o.userData.labAction;o=o.parent}
+  }
+  return null
+ }
+ function experimentValue(action,x,y,min,max){
+  const cam=activeCamera()
+  let best=Infinity,value=min
+  for(let i=0;i<=72;i++){
+   const v=lerp(min,max,i/72),p=new T.Vector3(...experiments.worldPoint(action,v,physics.model)).project(cam)
+   const d=Math.hypot(x-(p.x+1)*width*.5,y-(1-p.y)*height*.5)
+   if(d<best){best=d;value=v}
+  }
+  return value
+ }
  function pick(x,y){
   ray.setFromCamera(new T.Vector2(x/width*2-1,1-y/height*2),camera)
   const targets=studio.active?generative.batch:group.children.filter(m=>m.visible)
@@ -3505,6 +4044,7 @@ function createScene(T,OrbitControls,context){
  function resize(){
   renderer.setPixelRatio(ratio);renderer.setSize(width,height,false)
   eyeCamera.aspect=width/height;eyeCamera.fov=width<620?66:58;eyeCamera.updateProjectionMatrix()
+  labCamera.aspect=width/height;labCamera.updateProjectionMatrix()
  }
  // 单独的轴测机位只在出图时渲染，交互相机和页面尺寸随即复原。
  function exportPlate(){
@@ -3524,10 +4064,13 @@ function createScene(T,OrbitControls,context){
    renderer.setClearColor(0,0);resize();render(cameraFrame,true)
   }
  }
- return {render,resize,pick,exportPlate,orbit,renderer,scene,camera,eyeCamera,dispose(){orbit.dispose();renderer.dispose()}}
+ return {render,resize,pick,exportPlate,orbit,renderer,scene,camera,eyeCamera,labCamera,experiments,experimentHit,experimentValue,dispose(){orbit.dispose();renderer.dispose()}}
 }
 // 七 · 双 CDN 只加载同一版本的 Three.js 及其原生控制器。
 function fallback(msg){
+ const pending=liveLab.pending
+ liveLab.pending=null
+ closeLiveLab()
  if(engine){engine.dispose();engine=null}
  if(walking.active)exitWalk(false)
  if(studio.active)closeStudio()
@@ -3537,7 +4080,7 @@ function fallback(msg){
  $('page').dataset.scene='failed'
  $('loadScene').disabled=false;$('loadScene').textContent='刷新重试'
  $('status').textContent=msg
- $('engine').textContent='当前显示全山预览。观瀑实验和实验图导出仍可使用。'
+ if(pending!==null)openOfflineExperiment(pending)
  invalidate()
 }
 function requestScene(action){
@@ -3548,13 +4091,13 @@ function requestScene(action){
  sceneLoading=true
  $('page').dataset.scene='loading'
  $('loadScene').disabled=true;$('loadScene').textContent='连接中…'
- $('status').textContent='正在连接三维资源'
+ $('status').textContent='正在展开山景'
  startThree()
 }
 async function startThree(){
  const lowPower=compactScene()
  const context=$('webgl').getContext('webgl2',{alpha:true,antialias:!lowPower,powerPreference:lowPower?'low-power':'high-performance'})
- if(!context){fallback('此浏览器无法开启三维。仍可开始观瀑实验。');return}
+ if(!context){fallback('山景暂时无法展开，仍可开始实验。');return}
  const load=base=>Promise.all([import(base+'build/three.module.min.js'),import(base+'examples/jsm/controls/OrbitControls.js')])
  let timeout,alternateTimer
  try{
@@ -3571,7 +4114,7 @@ async function startThree(){
   const deadline=new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('timeout')),12500)})
   const [T,{OrbitControls}]=await Promise.race([Promise.any([primary,alternative]),deadline])
   clearTimeout(timeout);clearTimeout(alternateTimer)
-  $('loadScene').textContent='生成中…';$('status').textContent='正在生成山景'
+  $('loadScene').textContent='展开中…';$('status').textContent='正在展开山景'
   await buildLandscape()
   engine=createScene(T,OrbitControls,context);resizeScene()
   grow();cameraFrame=frameCamera();engine.render(cameraFrame)
@@ -3579,17 +4122,16 @@ async function startThree(){
   $('webgl').hidden=false;guide.hidden=false
   $('page').dataset.scene='ready';$('status').textContent=''
   $('loadScene').disabled=false;sceneLoading=false
-  $('engine').textContent='Three.js r'+T.REVISION+' · 三维已就绪'
   studyUI()
   $('webgl').addEventListener('webglcontextlost',event=>{
-   event.preventDefault();fallback('三维暂时中断，已返回全山预览。')
+   event.preventDefault();fallback('山景暂时中断，已返回全山预览。')
   },{once:true})
   const action=sceneAction;sceneAction=null
   if(!$('fallLab').open)action?.()
   invalidate()
  }catch{
   clearTimeout(timeout);clearTimeout(alternateTimer)
-  fallback('暂时无法加载三维。可继续做实验，或刷新后重试。')
+  fallback('山景暂时无法展开，可继续做实验，或刷新后重试。')
  }
 }
 
@@ -3690,7 +4232,7 @@ function calligraphy(id){
 const nav=places.map(([glyph,name],i)=>{
  const b=document.createElement('button')
  b.innerHTML='<b>'+glyph+'</b><span>'+name+'</span>';b.setAttribute('aria-label',glyph+' · '+name)
- b.onclick=()=>walking.active?(i?arriveWalk(i):exitWalk()):studio.active?readStudio(i):focusPlace(i);$('stops').append(b);return b
+ b.onclick=()=>studio.active?readStudio(i):visitLab(i);$('stops').append(b);return b
 })
 let lastStop=-1,uiKey=''
 function showUI(){
@@ -3707,7 +4249,7 @@ function showUI(){
  nav.forEach((b,i)=>b.setAttribute('aria-pressed',i===(studio.active?studio.preset:state.stop)))
  $('progress').value=state.progress*100;$('percentage').textContent=Math.round(state.progress*100)+'%'
  $('progress').style.setProperty('--v',state.progress*100+'%')
- $('home').setAttribute('aria-pressed',!walking.active&&!studio.active&&!state.stop&&!state.plan)
+ $('home').setAttribute('aria-pressed',!walking.active&&!studio.active&&liveLab.index<0&&!state.stop&&!state.plan)
  $('plan').setAttribute('aria-pressed',studio.active?state.plan:trace.active)
  $('tour').setAttribute('aria-pressed',state.touring)
  $('tour').textContent=state.touring?'停步':'巡景'
@@ -3767,18 +4309,20 @@ function tick(time){
   if(!state.touring&&tourTimer)clearTimeout(tourTimer)
   if(state.touring){clearTimeout(tourTimer);tourTimer=setTimeout(invalidate,Math.max(10,hold-performance.now()+16))}
   if(engine&&!document.hidden&&!$('fallLab').open&&!reduced.matches&&!studio.active&&!state.wire&&state.progress>.67
-    &&([1,5,6].includes(state.stop)||walking.active))natureTimer=setTimeout(invalidate,compactScene()?70:44)
+    &&([0,1,5,6].includes(state.stop)||walking.active))natureTimer=setTimeout(invalidate,state.stop===0&&!walking.active?(compactScene()?124:62):(compactScene()?70:44))
  }
 }
 let tourTimer
 function interrupt(){clearTimeout(tourTimer);state.touring=state.spin=false;flight=null;invalidate()}
 function focusPlace(i,plan=false,tour=false){
  if(!engine){requestScene(()=>focusPlace(i,plan,tour));return}
+ const wasLive=liveLab.index>=0||ridgeLabView
+ closeLiveLab()
  if(ridgeLabView){ridgeLabView=false;uiKey=''}
  const previous=state.stop,from=cameraPose()
  if(previous!==i)trace.stroke=0
  if(plan||tour)trace.active=false
- if(!previous&&!state.plan&&i&&!flight)wholeMountain=from
+ if(!previous&&!state.plan&&i&&!flight&&!wasLive)wholeMountain=from
  if(i===bridgeStop&&previous!==bridgeStop)bridgeReturn=wholeMountain
  const restore=i===0&&!plan&&bridgeReturn
  if(i!==bridgeStop)bridgeReturn=null
@@ -3813,6 +4357,7 @@ $('play').onclick=()=>{
 $('progress').oninput=e=>setProgress(e.target.value/100)
 function returnWhole(){
  trace.active=false
+ closeLiveLab()
  if(walking.active){exitWalk();return}
  if(studio.active){closeStudio();if(!state.stop&&!state.plan)return}
  focusPlace(0)
@@ -3823,6 +4368,7 @@ $('loadScene').onclick=()=>{
  focusPlace(0)
 }
 $('plan').onclick=()=>{
+ closeLiveLab()
  if(!studio.active){
   if(trace.active){trace.active=false;invalidate()}
   else if(state.plan){focusPlace(state.stop);chooseMotif(0)}
@@ -3837,7 +4383,7 @@ $('plan').onclick=()=>{
 }
 $('tour').onclick=()=>{if(state.touring)interrupt();else{state.play=false;focusPlace(1,false,true)}}
 $('auto').onclick=()=>{state.touring=false;flight=null;state.spin=!state.spin;invalidate()}
-function zoomFactor(f){interrupt();state.zoom=limit(state.zoom*f,.65,8.5);invalidate()}
+function zoomFactor(f){interrupt();state.zoom=limit(state.zoom*f,.65,liveLab.index>=0?14:8.5);invalidate()}
 function turn(dx,dy){interrupt();state.yaw+=dx;state.pitch=limit(state.pitch+dy,4,90);state.plan=state.pitch>83;invalidate()}
 $('plus').onclick=()=>zoomFactor(1.18);$('minus').onclick=()=>zoomFactor(1/1.18)
 $('book').onclick=()=>{
@@ -3885,6 +4431,7 @@ $('plate').onclick=$('studioPlate').onclick=downloadPlate
 studyUI()
 function openStudio(){
  if(!engine){requestScene(openStudio);return}
+ closeLiveLab()
  if(!studio.active){
   interrupt()
   studio.returnTo={...state}
@@ -3910,37 +4457,45 @@ const walkLanes=[
  [lowerWalk,.36,7],[upperWalk,.27,3],[yardWalk,.39,7],[sideWalk,.25,7],[birdWalk,.29,5]
 ]
 const walkSpots=[
- null,
+ [[4.56,4.61,3.59],[3.48,4.72,3.65]],
  [[-2.96,3.398,4.13],[-2.95,6.1,1.6]],
  [[.65,.28,9.95],[.65,2.1,6.7]],
  [[4.54,5.08,2.54],[4.54,6.11,1.4]],
- [[-7.63,6.379,1.87],[-7.65,7.17,.65]],
+ [[-7.63,6.379,1.87],[-7.95,6.80,1.76]],
  [birdWalk.at(-1),[10.47,10.77,-1.48]],
- [[-3.75,3.447,4.13],[.65,2.5,6.1]],
- [[8.62,2.198,4.37],[8.8,2.9,2.97]]
+ [[-6.27,2.79,4.13],[-3.65,3.72,4.13]],
+ [[8.62,2.198,4.37],[9.05,2.46,4.96]]
 ]
 function arriveWalk(id){
  const [p,look]=walkSpots[id]
  walking.position=p.slice();walking.eye=p[1]+.79
+ if(id===1||id===6){
+  const u=limit((p[0]+6.91)/6.52)*34,k=Math.floor(u),q=bridgeDeck[Math.min(34,k+1)]
+  walking.position[1]=lerp(bridgeDeck[k][1],q[1],u-k)
+  walking.eye=walking.position[1]+.79
+ }
  const [x,y,z]=sub(look,[p[0],walking.eye,p[2]])
  walking.yaw=Math.atan2(x,-z);walking.pitch=Math.atan2(y,Math.hypot(x,z))
- state.stop=id;invalidate()
+ state.stop=id;walking.nearLab=id;activateLiveLab(id);field.focus({preventScroll:true});invalidate()
 }
 function enterWalk(){
  if(studio.active)return
  if(!engine){requestScene(enterWalk);return}
  if(walking.active){exitWalk();return}
+ const station=liveLab.index
+ closeLiveLab()
  interrupt();walking.prior={...state}
  walking.active=true;$('page').dataset.walk=''
  $('walkHUD').hidden=false;$('walkIn').textContent='离山';$('walkIn').setAttribute('aria-pressed','true')
  const touch=width<=620||matchMedia('(pointer:coarse)').matches
  $('walkHint').textContent=touch?'方向键移动 · 拖动环顾':'WASD / 方向键移动 · 拖动环顾 · Esc 回全山'
- const stop=state.stop||2
+ const stop=station>=0?station:state.stop||2
  Object.assign(state,{plan:false,progress:1,wire:false,section:false,stroke:0,play:false})
  arriveWalk(stop);field.focus({preventScroll:true});dirty=true
 }
 function exitWalk(overview=true){
- walking.active=false;walking.keys.clear();walking.drag=null
+ closeLiveLab()
+ walking.active=false;walking.keys.clear();walking.drag=null;walking.nearLab=-1
  delete $('page').dataset.walk
  $('walkHUD').hidden=true;$('walkIn').textContent='入山';$('walkIn').setAttribute('aria-pressed','false')
  Object.assign(state,walking.prior);dirty=true
@@ -3972,12 +4527,21 @@ function moveWalk(dt){
  if(!next)return
  walking.position=next.slice(0,3)
  walking.eye=lerp(walking.eye,next[1]+.79,1-Math.exp(-dt*13))
- if(next[3]!==state.stop&&best<.085)state.stop=next[3]
+ let near=-1,closest=.78
+ for(let i=0;i<walkSpots.length;i++){
+  const distance=Math.hypot(...sub(next.slice(0,3),walkSpots[i][0]))
+  if(distance<closest){closest=distance;near=i}
+ }
+ if(near>=0&&near!==walking.nearLab){
+  state.stop=near;walking.nearLab=near;activateLiveLab(near)
+ }else if(near<0&&walking.nearLab>=0&&Math.hypot(...sub(next.slice(0,3),walkSpots[walking.nearLab][0]))>1.35){
+  walking.nearLab=-1;closeLiveLab();state.stop=next[3]
+ }else if(near<0&&walking.nearLab<0&&best<.085)state.stop=next[3]
 }
 $('walkIn').onclick=enterWalk
 const moveKey={ArrowUp:'w',ArrowLeft:'a',ArrowDown:'s',ArrowRight:'d',w:'w',a:'a',s:'s',d:'d'}
 document.addEventListener('keydown',event=>{
- if(!walking.active||$('fallLab').open)return
+ if(!walking.active||$('fallLab').open||event.target.matches?.('input,select,textarea,button,summary'))return
  if(event.key==='Escape'){event.preventDefault();exitWalk();return}
  const key=moveKey[event.key]||moveKey[event.key.toLowerCase()]
  if(!key)return
@@ -4066,6 +4630,41 @@ field.addEventListener('keydown',e=>{
 
 const fingers=new Map()
 let tap=null
+let worldDrag=null
+function worldPointer(event){
+ const r=field.getBoundingClientRect();return [event.clientX-r.left,event.clientY-r.top]
+}
+field.addEventListener('pointerdown',event=>{
+ if(!engine||liveLab.index<0||event.button!==0)return
+ const [x,y]=worldPointer(event),action=engine.experimentHit(x,y)
+ if(!action)return
+ const input=['drop','receiver','screen','position'].includes(action)?$('experiment-'+action):null
+ const offset=input?Number(input.value)-engine.experimentValue(action,x,y,+input.min,+input.max):0
+ worldDrag={action,input,offset,pointer:event.pointerId,index:liveLab.index,x,y}
+ field.setPointerCapture(event.pointerId);event.preventDefault();event.stopImmediatePropagation()
+},true)
+field.addEventListener('pointermove',event=>{
+ if(worldDrag?.pointer!==event.pointerId)return
+ event.preventDefault();event.stopImmediatePropagation()
+ const {action,input,offset,index}=worldDrag
+ if(!input||liveLab.index!==index)return
+ const [x,y]=worldPointer(event)
+ input.value=limit(engine.experimentValue(action,x,y,+input.min,+input.max)+offset,+input.min,+input.max)
+ input.dispatchEvent(new Event('input',{bubbles:true}))
+},true)
+field.addEventListener('pointerup',event=>{
+ if(worldDrag?.pointer!==event.pointerId)return
+ const drag=worldDrag;worldDrag=null
+ event.preventDefault();event.stopImmediatePropagation()
+ const [x,y]=worldPointer(event)
+ if(drag.input||drag.index!==liveLab.index||Math.hypot(x-drag.x,y-drag.y)>16)return
+ if(drag.action==='lid'){
+  const lid=$('experiment-lid');lid.value=physics.model.p.lid==='盖着'?'开盖':'盖着'
+  lid.dispatchEvent(new Event('input',{bubbles:true}))
+ }
+ physics.time=0;physics.visualTime=0;syncTime();drawLabScene();drawLabGraph();playExperiment()
+},true)
+for(const name of ['pointercancel','lostpointercapture'])field.addEventListener(name,()=>{worldDrag=null},true)
 field.addEventListener('pointerdown',e=>{
  if(!engine)return
  if(walking.active){
@@ -4095,7 +4694,7 @@ function tapPart(e){
  const bounds=field.getBoundingClientRect(),x=e.clientX-bounds.left,y=e.clientY-bounds.top
  const hit=engine?.pick(x,y)
  if(studio.active){selectStudioStroke(hit?.stroke??-1,hit?.role);return}
- if(hit?.id)focusPlace(hit.id);else if(hit?.stroke)pickStroke(hit.stroke);else if(state.stop)focusPlace(0);else{state.stroke=0;invalidate()}
+ if(hit?.id)visitLab(hit.id);else if(hit?.stroke&&liveLab.index<0)pickStroke(hit.stroke);else if(state.stop&&liveLab.index<0)focusPlace(0);else{state.stroke=0;invalidate()}
 }
 field.addEventListener('pointerup',e=>{
  if(walking.active){if(walking.drag?.id===e.pointerId)walking.drag=null;return}
@@ -4119,6 +4718,9 @@ document.addEventListener('visibilitychange',()=>{
 })
 updateSize()
 showUI()
+if(!navigator.connection?.saveData){
+ setTimeout(()=>{if(!engine&&!sceneLoading&&!sceneFailed&&!$('fallLab').open)requestScene(()=>{})},300)
+}
 </script>
 </body>
 </html>
